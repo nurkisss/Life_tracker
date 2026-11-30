@@ -28,9 +28,9 @@ h1{font-size:22px;margin:4px 0 10px}h2{font-size:14px;margin:20px 0 8px;color:va
 .p{background:var(--as);color:var(--ac)}.d{background:var(--os);color:var(--ok)}.o{background:var(--es);color:var(--er)}.z{background:var(--zs);color:var(--pz)}.n{background:var(--ws);color:var(--wr)}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(min-width:600px){.grid{grid-template-columns:repeat(4,1fr)}}
 .st{margin:0}.st b{display:block;font-size:26px}.st span{color:var(--mu);font-size:12.5px}
-.q{display:flex;gap:6px;margin-top:10px;align-items:center;flex-wrap:wrap}.q input[type=number]{max-width:150px}
+.q{display:flex;gap:6px;margin-top:10px;align-items:center;flex-wrap:wrap}.q input:not([type=checkbox]){flex:1;width:auto}.q input[type=number]{max-width:200px}.sr input:not([type=checkbox]){flex:1;width:auto}
 .mn{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.mi{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-top:1px solid var(--bd);cursor:pointer}.mi:first-child{border:0}.mi small{display:block;color:var(--mu)}
+.mi{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--bd);cursor:pointer}.mi:first-child{border:0}.mi small{display:block;color:var(--mu)}
 .fl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.fl select{flex:1;min-width:130px}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal small{color:var(--mu)}
 .cal button{aspect-ratio:1;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
@@ -40,7 +40,8 @@ h1{font-size:22px;margin:4px 0 10px}h2{font-size:14px;margin:20px 0 8px;color:va
 .sw span:after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:var(--cd);box-shadow:0 0 2px #0004;transition:.2s}
 .sw input:checked+span{background:var(--ac)}.sw input:checked+span:after{transform:translateX(18px)}
 dialog{border:1px solid var(--bd);border-radius:14px;background:var(--cd);color:var(--tx);width:min(480px,94vw);padding:0;max-height:90vh}dialog::backdrop{background:#0006}
-#ts{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;background:var(--tx);color:var(--bg);padding:8px 14px;border-radius:10px;z-index:99;font-size:13px;max-width:90vw}
+#ts{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;background:var(--tx);color:var(--bg);padding:8px 14px;border-radius:10px;z-index:99;font-size:13px;max-width:90vw;display:flex;align-items:center;gap:12px}#ts span{white-space:nowrap}#ts button{background:none;color:inherit;border:1px solid currentColor;padding:3px 10px;font-size:13px;font-weight:600}
+.fire{color:var(--wr);font-weight:600}details>summary{cursor:pointer;color:var(--mu);font-size:13px;padding:6px 0}
 .sg{display:flex;gap:6px;margin-top:8px}.sg button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 .sr{display:flex;gap:6px;align-items:center;margin:4px 0}
 svg text{fill:var(--mu);font-size:9px}
@@ -69,7 +70,7 @@ function addD(s,n){const[y,m,d]=s.split('-').map(Number);return iso(new Date(y,m
 function mon(s){const[y,m,d]=s.split('-').map(Number);return addD(s,-((new Date(y,m-1,d).getDay()+6)%7))}
 let S,mem=0,cb,FO,tm,U={s:'ov',g:null,td:TD(),ym:TD().slice(0,7),f:{c:'',s:'',o:'end'},cd:TD(),wk:mon(TD())};
 const D=$('#dlg'),mq=matchMedia('(prefers-color-scheme: dark)');
-function toast(m){const e=$('#ts');e.textContent=m;e.hidden=false;clearTimeout(tm);tm=setTimeout(()=>e.hidden=true,4000)}
+let TU=null;function toast(m,u){const e=$('#ts');e.innerHTML='<span>'+esc(m)+'</span>'+(u?'<button data-a="tu">Отменить</button>':'');TU=u||null;e.hidden=false;clearTimeout(tm);tm=setTimeout(()=>{e.hidden=true;TU=null},u?7000:4000)}
 /* расчёты */
 function pct(g){if(g.done)return 100;if(g.type==='steps'){const n=g.steps.length;return n?cl(g.steps.filter(s=>s.d).length/n*100):0}if(g.type==='simple')return g.cur?100:0;return g.target>0?cl(g.cur/g.target*100):0}
 function st(g){if(g.paused)return'paused';if(pct(g)>=100)return'done';return dn(g.end)<dn(TD())?'over':'prog'}
@@ -96,8 +97,11 @@ function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){if(!mem)t
 function rec(g){const p=Math.round(pct(g)),t=TD(),l=g.hist[g.hist.length-1];if(l&&l.d===t)l.p=p;else if(!l||l.p!==p)g.hist.push({d:t,p})}
 function upd(g){rec(g);save();render()}
 const gm=id=>S.goals.find(g=>g.id===id);
+function nxm(e){const[y,m]=e.split('-').map(Number),d=new Date(y,m,1),ym=d.getFullYear()+'-'+pd(d.getMonth()+1);return[ym+'-01',ym+'-'+pd(new Date(d.getFullYear(),d.getMonth()+1,0).getDate()),MN[d.getMonth()]]}
+const hasCp=g=>S.goals.some(x=>x.from===g.id);
+function cpy(g){const[s0,e0]=nxm(g.end),left=g.steps.filter(x=>!x.d),{id,...r}=g,n=ng({...r,start:s0,end:e0,cur:0,steps:(left.length?left:g.steps).map(x=>({t:x.t,d:false})),hist:[],done:false,paused:false,from:g.id});rec(n);S.goals.push(n);return n}
 /* UI-блоки */
-const hd=(t,x='')=>`<div class="row"><h1>${t}</h1><div class="sr">${x}<span class="sy m" style="margin:0" title="Состояние синхронизации">${SYS[SYK][0]}</span><button data-a="tt" title="Сменить тему" aria-label="Сменить тему">◐</button></div></div>`;
+const hd=(t,x='')=>`<div class="row"><h1>${t}</h1><div class="sr">${x}<span class="sy m" style="margin:0" title="Состояние синхронизации">${SYS[SYK][0]}</span><button data-a="tt" title="Сменить тему" aria-label="Сменить тему">${document.documentElement.dataset.theme==='dark'?'☀':'☾'}</button></div></div>`;
 const bd=g=>`<span class="bg ${SL[st(g)][1]}">${SL[st(g)][0]}</span>`+(near(g)?' <span class="bg n">Дедлайн близко</span>':'');
 const br=g=>{const s=st(g);return `<div class="bar"><i class="${s==='done'?'d':s==='over'?'o':''}" style="width:${pct(g)}%"></i></div>`};
 const mn=()=>`<div class="mn"><button data-a="mp" aria-label="Предыдущий месяц">←</button><b>${MN[+U.ym.slice(5)-1]} ${U.ym.slice(0,4)}</b><button data-a="mx" aria-label="Следующий месяц">→</button></div>`;
@@ -105,8 +109,8 @@ function shm(d){let[y,m]=U.ym.split('-').map(Number);m+=d;if(m<1){m=12;y--}if(m>
 const mi=(g,r)=>`<div class="mi" data-a="open" ${ID(g)}><div><b>${esc(g.title)}</b><small>${r}</small></div><span class="bg ${SL[st(g)][1]}">${Math.round(pct(g))}%</span></div>`;
 const L=(a,f)=>a.length?`<div class="cd">${a.map(f).join('')}</div>`:'<div class="cd m" style="margin-bottom:10px">Пока пусто</div>';
 function qc(g){if(g.paused)return'';let h;
-if(g.type==='num')h=`<input type="number" min="0" step="any" id="q${esc(g.id)}" placeholder="Сколько добавить"><button class="pr" data-a="add" ${ID(g)}>+</button>`;
-else if(g.type==='count')h=`<button class="pr" data-a="inc" ${ID(g)}>+1</button>`;
+if(g.type==='num')h=`<input type="number" min="0" step="any" id="q${esc(g.id)}" data-en="add" ${ID(g)} placeholder="Сколько добавить" enterkeyhint="done"><button class="pr" data-a="add" ${ID(g)}>+</button>`;
+else if(g.type==='count')h=`<button class="pr" data-a="inc" ${ID(g)}>+1</button>${g.cur>0?`<button data-a="dec" ${ID(g)} aria-label="Отменить одно">−1</button>`:''}`;
 else if(g.type==='simple')h=`<label class="sw" data-a="n"><input type="checkbox" data-a="sm" ${ID(g)} ${g.cur?'checked':''}><span></span></label><span class="m" style="margin:0">${g.cur?'Выполнено':'Отметить выполненной'}</span>`;
 else h='<div style="width:100%">'+g.steps.map((s,k)=>`<label class="sr" data-a="n"><input type="checkbox" data-a="stp" ${ID(g)} data-k="${k}" ${s.d?'checked':''}> <span>${esc(s.t)}</span></label>`).join('')+'</div>';
 return `<div class="q" data-a="n">${h}</div>`}
@@ -118,8 +122,8 @@ avg=a.length?Math.round(a.reduce((s,g)=>s+pct(g),0)/a.length):0,op=a.filter(g=>s
 byE=(x,y)=>x.end.localeCompare(y.end),dl=[...op].sort(byE).slice(0,3),lg=op.filter(lag),nx=[...op].sort((x,y)=>rk(x)-rk(y)||byE(x,y)).slice(0,3);
 const S4=[['Активные',c('prog')],['Выполненные',c('done')],['Просроченные',c('over')],['Общий прогресс',avg+'%']];
 return hd('Обзор')+mn()+(gs.length?`<div class="grid">${S4.map(([t,n])=>`<div class="cd st"><b>${n}</b><span>${t}</span></div>`).join('')}</div>
-${tdc()}<div class="cd"><div class="row"><b>Шкала месяца</b><span class="m" style="margin:0">выполнено ${avg}% · прошло ${el}% времени</span></div><div class="bar" style="margin-top:8px"><i style="width:${avg}%"></i></div><div class="bar" style="height:4px;margin-top:8px"><i style="background:var(--mu);width:${el}%"></i></div></div>
-<h2>Что делать дальше</h2>${nx.length?L(nx,g=>mi(g,why(g))):'<div class="cd m">Все цели месяца выполнены или на паузе.</div>'}
+${tdc()}<div class="cd"><div class="row"><b style="flex:none">Шкала месяца</b><span class="m" style="margin:0">выполнено ${avg}% · прошло ${el}% времени</span></div><div class="bar" style="margin-top:8px"><i style="width:${avg}%"></i></div><div class="bar" style="height:4px;margin-top:8px"><i style="background:var(--mu);width:${el}%"></i></div></div>
+${(()=>{const cand=op.filter(g=>!hasCp(g)&&g.end<=U.ym+'-31');return cand.length&&el>=75?`<div class="cd" style="border-color:var(--ac)"><div class="row"><div><b>Месяц заканчивается</b><div class="m" style="margin:2px 0 0">Незавершённых целей: ${cand.length}. Перенести их на ${nxm(U.ym+'-01')[2].toLowerCase()}? Здесь они останутся как есть.</div></div><button class="pr" data-a="cpall">Перенести</button></div></div>`:''})()}<h2>Что делать дальше</h2>${nx.length?L(nx,g=>mi(g,why(g))):'<div class="cd m">Все цели месяца выполнены или на паузе.</div>'}
 <h2>Ближайшие дедлайны</h2>${L(dl,g=>mi(g,'до '+sd(g.end)+' · '+lt(g)))}
 <h2>Отстают от темпа</h2>${lg.length?L(lg,g=>mi(g,`Выполнено ${Math.round(pct(g))}%, по времени прошло ${Math.round(tp(g))}%`)):'<div class="cd m">Отстающих нет — вы идёте по плану.</div>'}`
 :`<div class="cd m">В этом месяце целей нет.<div class="q"><button class="pr" data-a="new">+ Добавить цель</button></div></div>`)}
@@ -130,22 +134,23 @@ function ch(g){const h=g.hist,ds=h.map(x=>dn(x.d)),a=Math.min(dn(g.start),...ds)
 const X=d=>32+(dn(d)-a)/(b-a)*270,Y=p=>120-p;
 return `<svg viewBox="0 0 320 145" width="100%" role="img" aria-label="График истории прогресса">${[0,50,100].map(p=>`<line x1="32" x2="302" y1="${Y(p)}" y2="${Y(p)}" stroke="var(--bd)"/><text x="28" y="${Y(p)+3}" text-anchor="end">${p}%</text>`).join('')}<line x1="${X(g.start)}" y1="120" x2="${X(g.end)}" y2="20" stroke="var(--mu)" stroke-dasharray="3 3"/>${h.length>1?`<polyline fill="none" stroke="var(--ac)" stroke-width="2" points="${h.map(x=>X(x.d)+','+Y(x.p)).join(' ')}"/>`:''}${h.map(x=>`<circle cx="${X(x.d)}" cy="${Y(x.p)}" r="3" fill="var(--ac)"/>`).join('')}<text x="32" y="138">${sd(g.start)}</text><text x="302" y="138" text-anchor="end">${sd(g.end)}</text></svg><div class="m" style="margin:4px 0 0">Пунктир — ровный темп от старта до дедлайна</div>`}
 function dt(g){const i=ID(g),s=st(g),nm=g.type==='num'||g.type==='count';
-const ed=g.type==='steps'?`<h2>Этапы</h2><div class="cd">${g.steps.map((x,k)=>`<div class="sr"><input type="checkbox" data-a="stp" ${i} data-k="${k}" ${x.d?'checked':''}><input data-ch="stn" ${i} data-k="${k}" value="${esc(x.t)}"><button data-a="up" ${i} data-k="${k}" aria-label="Вверх">↑</button><button data-a="dwn" ${i} data-k="${k}" aria-label="Вниз">↓</button><button class="dg" data-a="sdel" ${i} data-k="${k}" aria-label="Удалить этап">✕</button></div>`).join('')}<div class="sr"><input id="ns" placeholder="Новый этап"><button class="pr" data-a="sadd" ${i}>Добавить</button></div></div>`:'';
+const ed=g.type==='steps'?`<h2>Этапы</h2><div class="cd">${g.steps.map((x,k)=>`<div class="sr"><input type="checkbox" data-a="stp" ${i} data-k="${k}" ${x.d?'checked':''}><input data-ch="stn" ${i} data-k="${k}" value="${esc(x.t)}"><button data-a="up" ${i} data-k="${k}" aria-label="Вверх">↑</button><button data-a="dwn" ${i} data-k="${k}" aria-label="Вниз">↓</button><button class="dg" data-a="sdel" ${i} data-k="${k}" aria-label="Удалить этап">✕</button></div>`).join('')}<div class="sr"><input id="ns" data-en="sadd" ${i} placeholder="Новый этап" enterkeyhint="done"><button class="pr" data-a="sadd" ${i}>Добавить</button></div></div>`:'';
 return `<div class="row"><button data-a="bk">← Назад</button><div>${bd(g)}</div></div><h1 style="margin-top:12px;overflow-wrap:anywhere">${esc(g.title)}</h1>
 <div class="m">${g.cat} · ${PR[g.prio]} приоритет · ${fd(g.start)} — ${fd(g.end)}${s==='done'?'':' · '+lt(g)}</div>${g.desired?`<div class="m">Желаемый результат: ${esc(g.desired)}</div>`:''}${g.desc?`<div style="margin-bottom:8px;white-space:pre-wrap">${esc(g.desc)}</div>`:''}
-<div class="cd">${br(g)}<div class="row" style="margin-top:6px"><span>${val(g)}</span><b style="flex:none">${Math.round(pct(g))}%</b></div>${g.type==='steps'?'':qc(g)}${nm?`<div class="q"><input type="number" min="0" step="any" id="v${esc(g.id)}" placeholder="Новое значение"><button data-a="setv" ${i}>Установить</button></div>`:''}<div class="sr" style="margin-top:10px"><button data-a="fin" ${i}>${g.done?'Снять отметку «выполнена»':'Отметить выполненной'}</button></div></div>${ed}
+<div class="cd">${br(g)}<div class="row" style="margin-top:6px"><span>${val(g)}</span><b style="flex:none">${Math.round(pct(g))}%</b></div>${g.type==='steps'?'':qc(g)}${nm?`<div class="q"><input type="number" min="0" step="any" id="v${esc(g.id)}" data-en="setv" ${i} placeholder="Новое значение" enterkeyhint="done"><button data-a="setv" ${i}>Установить</button></div>`:''}<div class="sr" style="margin-top:10px"><button data-a="fin" ${i}>${g.done?'Снять отметку «выполнена»':'Отметить выполненной'}</button></div></div>${ed}
 <h2>История прогресса</h2><div class="cd">${ch(g)}</div><h2>Заметки</h2><textarea data-ch="nt" ${i} placeholder="Заметки по цели">${esc(g.notes)}</textarea>
 <h2>Дедлайн</h2><div class="q" style="margin-top:0"><input type="date" id="nd" value="${g.end}" style="max-width:180px"><button data-a="sd" ${i}>Сменить дедлайн</button></div>
-<div class="sr" style="margin-top:16px;flex-wrap:wrap"><button data-a="ed" ${i}>Редактировать</button><button data-a="pz" ${i}>${g.paused?'Возобновить':'Приостановить'}</button><button class="dg" data-a="del" ${i}>Удалить</button></div>`}
+<div class="sr" style="margin-top:16px;flex-wrap:wrap"><button data-a="ed" ${i}>Редактировать</button><button data-a="pz" ${i}>${g.paused?'Возобновить':'Приостановить'}</button><button data-a="cpn" ${i} title="Создать такую же цель на следующий месяц">${hasCp(g)?'Уже перенесена ✓':'Перенести на '+nxm(g.end)[2].toLowerCase()}</button><button class="dg" data-a="del" ${i}>Удалить</button></div>`}
 function cal(){const[y,m]=U.ym.split('-').map(Number),dim=new Date(y,m,0).getDate(),off=(new Date(y,m-1,1).getDay()+6)%7;let c='<i></i>'.repeat(off);
 for(let d=1;d<=dim;d++){const k=U.ym+'-'+pd(d),n=S.goals.some(g=>g.end===k);c+=`<button data-a="day" data-d="${k}" class="${k===TD()?'t ':''}${k===U.cd?'s':''}" aria-label="${d}">${d}${n?'<u></u>':''}</button>`}
-const l=S.goals.filter(g=>g.end===U.cd);
-return hd('Календарь')+mn()+`<div class="cal">${'Пн Вт Ср Чт Пт Сб Вс'.split(' ').map(x=>`<small>${x}</small>`).join('')}${c}</div><h2>Дедлайны на ${fd(U.cd)}</h2>`+(l.length?L(l,g=>mi(g,g.cat)):'<div class="cd m">В этот день дедлайнов нет.</div>')}
+const l=S.goals.filter(g=>g.end===U.cd),ct=S.tasks.filter(t=>occ(t,U.cd));
+return hd('Календарь')+mn()+`<div class="cal">${'Пн Вт Ср Чт Пт Сб Вс'.split(' ').map(x=>`<small>${x}</small>`).join('')}${c}</div><h2>Дедлайны на ${fd(U.cd)}</h2>`+(l.length?L(l,g=>mi(g,g.cat)):'<div class="cd m">В этот день дедлайнов нет.</div>')+`<h2>Задачи на ${fd(U.cd)}</h2>`+(ct.length?`<div class="cd">${ct.map(t=>trow(t,U.cd,rd(t))).join('')}</div>`:'<div class="cd m">Задач на этот день нет.</div>')}
 function rp(){const w=U.wk,we=addD(w,6),r=S.reports.find(x=>x.wk===w),
 sug=()=>S.goals.map(g=>{const rv=[...g.hist].reverse(),b=rv.find(h=>h.d<w),l=rv.find(h=>h.d<=we),x=(l?l.p:0)-(b?b.p:0);return x>0?`${g.title}: +${x} п.п. (сейчас ${l.p}%)`:''}).filter(Boolean).join('\n'),
+sgd=()=>{const dd=[...Array(7)].map((_,i)=>addD(w,i)).filter(d=>d<=TD());let a=0,b=0;dd.forEach(d=>S.tasks.forEach(t=>{if(occ(t,d)){a++;if(t.done[d])b++}}));const gd=S.goals.filter(g=>g.hist.some(h=>h.p>=100&&h.d>=w&&h.d<=we)).map(g=>'✓ '+g.title);return[...gd,a?`Задачи: выполнено ${b} из ${a}`:''].filter(Boolean).join('\n')},
 fl=(id,t,v)=>`<label class="f" for="${id}">${t}</label><textarea id="${id}">${esc(v)}</textarea>`,R=r||{};
 return hd('Недельные отчёты')+`<div class="mn"><button data-a="wp" aria-label="Предыдущая неделя">←</button><b>${sd(w)} — ${sd(we)}</b><button data-a="wn" aria-label="Следующая неделя">→</button></div>
-<div class="cd">${fl('rm','Какие цели продвинулись'+(r?'':' (подсказка из истории)'),r?R.moved:sug())}${fl('rd','Что выполнено',R.done)}${fl('rf','Что не получилось',R.fail)}${fl('rw','Почему',R.why)}${fl('rn','План на следующую неделю',R.next)}<div class="q"><button class="pr" data-a="rsv">Сохранить отчёт</button></div></div>
+<div class="cd">${fl('rm','Какие цели продвинулись'+(r?'':' (подсказка из истории)'),r?R.moved:sug())}${fl('rd','Что выполнено'+(r?'':' (подсказка)'),r?R.done:sgd())}${fl('rf','Что не получилось',R.fail)}${fl('rw','Почему',R.why)}${fl('rn','План на следующую неделю',R.next)}<div class="q"><button class="pr" data-a="rsv">Сохранить отчёт</button></div></div>
 <h2>Прошлые отчёты</h2>`+(S.reports.length?[...S.reports].sort((a,b)=>b.wk.localeCompare(a.wk)).map(x=>`<div class="cd"><div class="row"><b>Неделя ${sd(x.wk)} — ${sd(addD(x.wk,6))}</b><div class="sr"><button data-a="rv" data-wk="${x.wk}">Просмотр</button><button class="dg" data-a="rdel" data-wk="${x.wk}" aria-label="Удалить отчёт">✕</button></div></div></div>`).join(''):'<div class="cd m">Отчётов пока нет. Заполните форму выше.</div>')}
 function set(){return hd('Настройки')+acct()+pinc()+`<div class="cd"><b>Тема</b><div class="sg">${[['auto','Системная'],['light','Светлая'],['dark','Тёмная']].map(([k,t])=>`<button data-a="thm" data-k="${k}" class="${S.theme===k?'on':''}">${t}</button>`).join('')}</div></div>
 <div class="cd"><b>Данные</b><div class="m">${mem?'Хранилище недоступно: данные только в памяти.':'Данные хранятся в этом браузере (localStorage).'}</div><div class="sr" style="flex-wrap:wrap"><button data-a="bkp">Сохранить копию…</button><button data-a="ex">Экспорт JSON</button><button data-a="im">Импорт JSON</button></div></div>
@@ -158,16 +163,20 @@ wdOf=s=>{const[y,m,d]=s.split('-').map(Number);return(new Date(y,m-1,d).getDay()
 function nt(t){t=t&&typeof t==='object'?t:{};const n={title:'',rep:'once',date:TD(),days:[],goal:'',done:{},...t};n.id=String(n.id||uid());n.title=String(n.title).slice(0,200);if(!RP[n.rep])n.rep='once';if(!DRE.test(n.date))n.date=TD();n.days=(Array.isArray(n.days)?n.days:[]).filter(x=>x>=0&&x<7).sort((a,b)=>a-b);n.done=n.done&&typeof n.done==='object'?n.done:{};n.goal=String(n.goal||'');return n}
 const DT=()=>[{id:'t1',title:'Написать 5 клиентам',rep:'daily',date:'2026-11-01',goal:'d1'},{id:'t2',title:'Тренировка',rep:'weekly',date:'2026-11-01',days:[0,2,4],goal:'d5'},{id:'t3',title:'Заполнить недельный отчёт',rep:'weekly',date:'2026-11-01',days:[6]},{id:'t4',title:'Выбрать и заказать обувь',rep:'once',date:'2026-11-12',goal:'d4'}].map(nt);
 function occ(t,d){if(t.rep==='once')return t.date===d;if(d<t.date)return false;if(t.rep==='daily')return true;if(t.rep==='weekly')return(t.days.length?t.days:[wdOf(t.date)]).includes(wdOf(d));const[y,m]=d.split('-').map(Number),dim=new Date(y,m,0).getDate();return+d.slice(8)===Math.min(+t.date.slice(8),dim)}
+function stk(t){if(t.rep==='once')return 0;let d=TD(),n=0;if(occ(t,d)&&!t.done[d])d=addD(d,-1);for(let i=0;i<400&&d>=t.date;i++,d=addD(d,-1)){if(!occ(t,d))continue;if(t.done[d])n++;else break}return n}
+const tgl=t=>t.goal&&gm(t.goal)?' · 🎯 '+esc(gm(t.goal).title):'',teb=t=>`<button data-a="ted" data-id="${esc(t.id)}" aria-label="Редактировать">✎</button>`,
+tfi=t=>{const n=stk(t);return n>=2?` · <span class="fire" title="Серия выполнений подряд">🔥 ${n}</span>`:''},
+trow=(t,dt,x)=>`<div class="tk${t.done[dt]?' dn':''}"><input type="checkbox" data-a="tck" data-id="${esc(t.id)}" data-d="${dt}" ${t.done[dt]?'checked':''} aria-label="Выполнено"><div><span>${esc(t.title)}</span><small>${x}${tgl(t)}${tfi(t)}</small></div>${teb(t)}</div>`;
 const rd=t=>t.rep==='once'?'Один раз, '+sd(t.date):t.rep==='daily'?'Каждый день':t.rep==='weekly'?'Каждую неделю: '+(t.days.length?t.days:[wdOf(t.date)]).map(i=>WD[i]).join(', '):'Каждый месяц, '+(+t.date.slice(8))+'-го числа';
 function tdc(){const d=TD(),ts=S.tasks.filter(t=>occ(t,d)),n=ts.filter(t=>t.done[d]).length,od=S.tasks.filter(t=>t.rep==='once'&&t.date<d&&!t.done[t.date]).length;
 return `<div class="cd g" data-a="nv" data-s="tk"><div class="row"><b>Задачи на сегодня</b><span class="m" style="margin:0">${ts.length?n+' из '+ts.length:'нет задач'}</span></div>${ts.length?`<div class="bar" style="margin-top:8px"><i class="${n===ts.length?'d':''}" style="width:${n/ts.length*100}%"></i></div>`:''}${od?`<div class="m" style="margin:6px 0 0;color:var(--er)">Просрочено задач: ${od}</div>`:''}</div>`}
 function tk(){const d=U.td,td=TD(),ts=S.tasks.filter(t=>occ(t,d)),dc=ts.filter(t=>t.done[d]).length,od=d===td?S.tasks.filter(t=>t.rep==='once'&&t.date<td&&!t.done[t.date]):[],
-gl_=t=>t.goal&&gm(t.goal)?' · 🎯 '+esc(gm(t.goal).title):'',eb=t=>`<button data-a="ted" data-id="${esc(t.id)}" aria-label="Редактировать">✎</button>`,
-row=(t,dt,x)=>`<div class="tk${t.done[dt]?' dn':''}"><input type="checkbox" data-a="tck" data-id="${esc(t.id)}" data-d="${dt}" ${t.done[dt]?'checked':''} aria-label="Выполнено"><div><span>${esc(t.title)}</span><small>${x}${gl_(t)}</small></div>${eb(t)}</div>`;
+row=trow,fo=t=>t.rep==='once'&&t.done[t.date],aT=S.tasks.filter(t=>!fo(t)),fT=S.tasks.filter(fo),
+lr=t=>`<div class="tk"><div><span>${esc(t.title)}</span><small>${rd(t)}${tgl(t)}${tfi(t)}</small></div>${teb(t)}</div>`;
 return hd('Задачи','<button class="pr" data-a="tnew">+ Задача</button>')+`<div class="mn"><button data-a="tdp" aria-label="Предыдущий день">←</button><b>${d===td?'Сегодня, ':WD[wdOf(d)]+', '}${sd(d)}</b><button data-a="tdn" aria-label="Следующий день">→</button></div>${d!==td?'<div class="sr" style="justify-content:center;margin-bottom:8px"><button data-a="tdt">К сегодняшнему дню</button></div>':''}
 <div class="cd"><b>${ts.length?dc+' из '+ts.length+' выполнено':'На этот день задач нет'}</b>${ts.length?`<div class="bar" style="margin-top:8px"><i class="${dc===ts.length?'d':''}" style="width:${dc/ts.length*100}%"></i></div>`:''}<div class="q"><input id="tq" placeholder="Быстро добавить задачу на этот день"><button class="pr" data-a="tadd">+</button></div></div>
 ${od.length?`<h2>Просрочено</h2><div class="cd">${od.map(t=>row(t,t.date,'Срок был '+fd(t.date))).join('')}</div>`:''}${ts.length?`<h2>План на день</h2><div class="cd">${ts.map(t=>row(t,d,rd(t))).join('')}</div>`:''}
-<h2>Все задачи и повторы</h2>${S.tasks.length?`<div class="cd">${S.tasks.map(t=>`<div class="tk"><div><span>${esc(t.title)}</span><small>${rd(t)}${gl_(t)}</small></div>${eb(t)}</div>`).join('')}</div>`:'<div class="cd m">Задач пока нет.</div>'}`}
+<h2>Все задачи и повторы</h2>${aT.length?`<div class="cd">${aT.map(lr).join('')}</div>`:'<div class="cd m">Активных задач нет.</div>'}${fT.length?`<details class="cd"><summary>Выполненные разовые задачи (${fT.length})</summary>${fT.map(lr).join('')}</details>`:''}`}
 function tfrm(t){const d=t||{title:'',rep:'daily',date:U.td,days:[],goal:''};
 return `<b style="font-size:17px">${t?'Редактирование задачи':'Новая задача'}</b><label class="f" for="tt">Название</label><input id="tt" value="${esc(d.title)}">
 <label class="f" for="tr">Повторение</label><select id="tr" data-ch="tr">${Object.entries(RP).map(([k,v])=>`<option value="${k}" ${k===d.rep?'selected':''}>${v}</option>`).join('')}</select>
@@ -176,7 +185,7 @@ return `<b style="font-size:17px">${t?'Редактирование задачи
 <label class="f" for="tg2">Связать с целью (необязательно)</label><select id="tg2"><option value="">Без цели</option>${S.goals.map(g=>`<option value="${esc(g.id)}" ${g.id===d.goal?'selected':''}>${esc(g.title)}</option>`).join('')}</select>
 <div id="ter" class="m" style="color:var(--er)"></div><div class="sr" style="justify-content:space-between;flex-wrap:wrap"><div>${t?`<button class="dg" data-a="tdel" ${ID(t)}>Удалить</button>`:''}</div><div class="sr"><button data-a="cx">Отмена</button><button class="pr" data-a="tsv" data-id="${t?esc(t.id):''}">Сохранить</button></div></div>`}
 function ttg(){const r=gi('tr').value;gi('twd').hidden=r!=='weekly';gi('tdl').textContent=r==='once'?'Дата':'Начиная с'}
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='tq')act.tadd()});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing)return;const t=e.target;if(t.id==='tq')act.tadd();else if(t.dataset&&t.dataset.en&&act[t.dataset.en]){e.preventDefault();act[t.dataset.en](t)}});
 /* модальные окна */
 function mo(h){D.innerHTML=`<div style="padding:16px">${h}</div>`;if(!D.open)D.showModal()}
 D.addEventListener('click',e=>{if(e.target===D)D.close()});
@@ -193,6 +202,10 @@ return `<b style="font-size:17px">${g?'Редактирование цели':'�
 function tg(){const t=gi('fy').value;D.querySelectorAll('[data-t]').forEach(e=>e.hidden=!e.dataset.t.split(' ').includes(t)||(e.id==='fst'&&!!FO&&FO.type==='steps'))}
 /* действия */
 const act={n(){},
+dec(e){const g=gm(e.dataset.id);g.cur=Math.max(0,g.cur-1);g.done=false;upd(g)},
+tu(){const f=TU;TU=null;$('#ts').hidden=true;if(f){f();save();render()}},
+cpn(e){const g=gm(e.dataset.id);if(hasCp(g)){const c=S.goals.find(x=>x.from===g.id);U.g=c.id;render();scrollTo(0,0);return}const n=cpy(g);save();U.g=n.id;render();scrollTo(0,0);toast('Копия создана на '+nxm(g.end)[2].toLowerCase(),()=>{S.goals=S.goals.filter(x=>x!==n);U.g=g.id})},
+cpall(){const ns=S.goals.filter(g=>inM(g,U.ym)&&!g.paused&&st(g)!=='done'&&!hasCp(g)&&g.end<=U.ym+'-31').map(cpy);save();render();toast('Перенесено целей: '+ns.length,()=>{S.goals=S.goals.filter(x=>!ns.includes(x))})},
 async bkp(){const f=new File([JSON.stringify(S,null,1)],'goals-'+TD()+'.json',{type:'application/json'});try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Резервная копия целей'});return}}catch(e){if(e.name==='AbortError')return}act.ex()},
 pinset(){mo(`<b style="font-size:17px">Новый PIN-код</b><label class="f" for="np1">PIN (4–8 цифр)</label><input id="np1" type="password" inputmode="numeric" maxlength="8" autocomplete="off"><label class="f" for="np2">Повторите PIN</label><input id="np2" type="password" inputmode="numeric" maxlength="8" autocomplete="off"><div id="nperr" class="m" style="color:var(--er)"></div><div class="sr" style="justify-content:flex-end"><button data-a="cx">Отмена</button><button class="pr" data-a="pinsv">Сохранить</button></div>`)},
 async pinsv(){const a=gi('np1').value,er=m=>{gi('nperr').textContent=m};if(!/^\d{4,8}$/.test(a))return er('PIN: от 4 до 8 цифр');if(a!==gi('np2').value)return er('PIN-коды не совпадают');const s=uid();try{localStorage.setItem(K+'.pin',JSON.stringify({s,h:await hx(s+a)}))}catch(e){return er('Не удалось сохранить на устройстве')}D.close();render();toast('PIN включён')},
@@ -208,7 +221,7 @@ tdp(){U.td=addD(U.td,-1);render()},tdn(){U.td=addD(U.td,1);render()},tdt(){U.td=
 tck(e){const t=tkm(e.dataset.id),k=e.dataset.d;if(e.checked)t.done[k]=1;else delete t.done[k];save();render()},
 tadd(){const v=gi('tq').value.trim();if(!v){toast('Введите название задачи');return}S.tasks.push(nt({title:v,rep:'once',date:U.td}));save();render()},
 tnew(){mo(tfrm(null));ttg()},ted(e){mo(tfrm(tkm(e.dataset.id)));ttg()},
-tdel(e){const t=tkm(e.dataset.id);ask(`Удалить задачу «${esc(t.title)}»? История выполнения тоже удалится.`,()=>{S.tasks=S.tasks.filter(x=>x!==t);save();render()})},
+tdel(e){const t=tkm(e.dataset.id);ask(`Удалить задачу «${esc(t.title)}»? История выполнения тоже удалится.`,()=>{const i=S.tasks.indexOf(t);S.tasks=S.tasks.filter(x=>x!==t);save();render();toast('Задача удалена',()=>S.tasks.splice(i,0,t))})},
 tsv(e){const title=gi('tt').value.trim(),rep=gi('tr').value,date=gi('td').value,er=m=>{gi('ter').textContent=m};if(!title)return er('Введите название');if(!date)return er('Укажите дату');
 const days=[...D.querySelectorAll('#twd input:checked')].map(x=>+x.value);if(rep==='weekly'&&!days.length)return er('Выберите хотя бы один день недели');
 const f={title,rep,date,days:rep==='weekly'?days:[],goal:gi('tg2').value},t=tkm(e.dataset.id);if(t)Object.assign(t,f);else{S.tasks.push(nt(f));if(rep==='once')U.td=date}D.close();save();render()},
@@ -229,7 +242,7 @@ up(e){const g=gm(e.dataset.id),k=+e.dataset.k;if(k>0){[g.steps[k-1],g.steps[k]]=
 dwn(e){const g=gm(e.dataset.id),k=+e.dataset.k;if(k<g.steps.length-1){[g.steps[k+1],g.steps[k]]=[g.steps[k],g.steps[k+1]];save();render()}},
 sd(e){const g=gm(e.dataset.id),v=gi('nd').value;if(!v||v<g.start){toast('Дедлайн не может быть раньше даты начала');return}g.end=v;save();render();toast('Дедлайн изменён')},
 pz(e){const g=gm(e.dataset.id);g.paused=!g.paused;save();render()},
-del(e){const g=gm(e.dataset.id);ask(`Удалить цель «${esc(g.title)}»?`,()=>{S.goals=S.goals.filter(x=>x!==g);U.g=null;save();render()})},
+del(e){const g=gm(e.dataset.id);ask(`Удалить цель «${esc(g.title)}»?`,()=>{const i=S.goals.indexOf(g);S.goals=S.goals.filter(x=>x!==g);U.g=null;save();render();toast('Цель удалена',()=>S.goals.splice(i,0,g))})},
 new(){FO=null;mo(frm(null));tg()},ed(e){FO=gm(e.dataset.id);mo(frm(FO));tg()},
 cx(){D.close()},cy(){D.close();if(cb)cb()},
 fsv(e){const v=id=>gi(id).value,er=m=>{gi('fer').textContent=m},t=v('fy'),title=v('ft').trim(),s=v('fs'),en=v('fe'),g0=gm(e.dataset.id);
@@ -245,7 +258,7 @@ day(e){U.cd=e.dataset.d;render()},
 wp(){U.wk=addD(U.wk,-7);render()},wn(){U.wk=addD(U.wk,7);render()},
 rsv(){const v=id=>gi(id).value.trim();S.reports=S.reports.filter(x=>x.wk!==U.wk);S.reports.push({wk:U.wk,moved:v('rm'),done:v('rd'),fail:v('rf'),why:v('rw'),next:v('rn'),ts:Date.now()});save();render();toast('Отчёт сохранён')},
 rv(e){const r=S.reports.find(x=>x.wk===e.dataset.wk);mo(`<b style="font-size:17px">Неделя ${sd(r.wk)} — ${sd(addD(r.wk,6))}</b>`+[['Продвинулись','moved'],['Выполнено','done'],['Не получилось','fail'],['Почему','why'],['План на следующую неделю','next']].map(([t,k])=>`<div class="f">${t}</div><div style="white-space:pre-wrap">${esc(r[k])||'—'}</div>`).join('')+'<div class="sr" style="justify-content:flex-end;margin-top:14px"><button data-a="cx">Закрыть</button></div>')},
-rdel(e){ask('Удалить этот отчёт?',()=>{S.reports=S.reports.filter(x=>x.wk!==e.dataset.wk);save();render()})},
+rdel(e){ask('Удалить этот отчёт?',()=>{const r=S.reports.find(x=>x.wk===e.dataset.wk);S.reports=S.reports.filter(x=>x!==r);save();render();toast('Отчёт удалён',()=>S.reports.push(r))})},
 ex(){mo(`<b style="font-size:17px">Экспорт JSON</b><textarea id="xj" readonly style="min-height:200px;margin-top:8px">${esc(JSON.stringify(S,null,1))}</textarea><div class="sr" style="flex-wrap:wrap"><button class="pr" data-a="dl">Скачать файл</button><button data-a="cp">Копировать</button><button data-a="cx">Закрыть</button></div>`)},
 dl(){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([gi('xj').value],{type:'application/json'}));a.download='goals-'+TD()+'.json';document.body.appendChild(a);a.click();a.remove()}catch(e){toast('Не удалось скачать — скопируйте JSON')}},
 cp(){const t=gi('xj');t.select();let o=0;try{o=document.execCommand('copy')}catch(e){}toast(o?'Скопировано':'Выделено — нажмите Ctrl/Cmd+C')},
@@ -267,10 +280,11 @@ try{localStorage.setItem('pgd.t','1');localStorage.removeItem('pgd.t')}catch(e){
 /* облако: вход и синхронизация (Supabase, без библиотек) */
 const SB={u:'https://dezmbvsydyindluxlink.supabase.co',k:'sb_publishable_IMZLToekEdMAGSCwueM4VQ_olIpdQ6_'},LP0='1970-01-01T00:00:00Z',KD={g:'goal',t:'task',r:'report'},
 SYS={ok:['✓','Синхронизировано'],run:['⟳','Синхронизация…'],off:['○','Нет сети — изменения сохранены на устройстве'],err:['⚠','Ошибка синхронизации — повторю позже']};
-let A=null,SN={},BV={},CF=[],LK={n:0,u:0},hid=0,LP=LP0,SYK='run',busy=0,again=0,pt;
+let SE='',A=null,SN={},BV={},CF=[],LK={n:0,u:0},hid=0,LP=LP0,SYK='run',busy=0,again=0,pt;
 try{A=JSON.parse(localStorage.getItem('pgd.auth'))}catch(e){}
-function sy(k){SYK=k;document.querySelectorAll('.sy').forEach(e=>e.textContent=SYS[k][0]);document.querySelectorAll('.syl').forEach(e=>e.textContent=SYS[k][1])}
-const acct=()=>`<div class="cd"><b>Аккаунт</b><div class="m">${esc(A?A.user.email:'')}<br><span class="syl">${SYS[SYK][1]}</span></div><div class="sr"><button data-a="sn">Синхронизировать</button><button class="dg" data-a="lo">Выйти</button></div></div>`;
+const fe=async(r,w)=>{let m='';try{const j=await r.json();m=j.message||j.msg||''}catch(e){}const x=new Error(r?(/permission denied/i.test(m)?'Нет прав на запись в облачную базу (Supabase). Нужно выполнить fix-sync.sql в SQL Editor.':'Сервер ответил '+r.status+(m?': '+m:'')):w);return x};
+function sy(k){SYK=k;if(k!=='err')SE='';document.querySelectorAll('.sye').forEach(e=>{e.textContent=SE;e.hidden=!SE});document.querySelectorAll('.sy').forEach(e=>e.textContent=SYS[k][0]);document.querySelectorAll('.syl').forEach(e=>e.textContent=SYS[k][1])}
+const acct=()=>`<div class="cd"><b>Аккаунт</b><div class="m">${esc(A?A.user.email:'')}<br><span class="syl">${SYS[SYK][1]}</span></div><div class="m sye" style="color:var(--er);margin:0 0 8px" ${SE?'':'hidden'}>${esc(SE)}</div><div class="sr"><button data-a="sn">Синхронизировать</button><button class="dg" data-a="lo">Выйти</button></div></div>`;
 async function auth(p,b){const r=await fetch(SB.u+'/auth/v1/'+p,{method:'POST',headers:{apikey:SB.k,'Content-Type':'application/json'},body:JSON.stringify(b)}),j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.msg||j.error_description||j.message||'Ошибка '+r.status);e.http=r.status;throw e}return j}
 function setA(j){A={access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600),user:{id:j.user.id,email:j.user.email}};try{localStorage.setItem('pgd.auth',JSON.stringify(A))}catch(e){}}
 const trr=e=>{const m=e.message||'';return /Invalid login/i.test(m)?'Неверная почта или пароль':/already registered/i.test(m)?'Эта почта уже зарегистрирована — нажмите «Войти»':/at least|short|weak/i.test(m)?'Пароль слишком простой или короткий (минимум 6 символов)':/valid email|invalid.*email/i.test(m)?'Проверьте адрес почты':/signups? not allowed|signups? disabled/i.test(m)?'Регистрация сейчас закрыта':/rate limit/i.test(m)?'Слишком много попыток, подождите немного':/fetch|network/i.test(m)?'Нет соединения с интернетом':m};
@@ -279,7 +293,7 @@ async function api(p,o={}){for(let n=0;n<2;n++){if(!A)throw new Error('auth');if
 function items(){const m={};S.goals.forEach(g=>m['g:'+g.id]=g);S.tasks.forEach(t=>m['t:'+t.id]=t);S.reports.forEach(r=>m['r:'+r.wk]=r);return m}
 function put(k,d){const ty=k[0],id=k.slice(2),arr=ty==='g'?S.goals:ty==='t'?S.tasks:S.reports,f=ty==='r'?'wk':'id',i=arr.findIndex(x=>x[f]===id);if(d===null){if(i>=0)arr.splice(i,1);return}const n=ty==='g'?ng(d):ty==='t'?nt(d):d;if(i>=0)arr[i]=n;else arr.push(n);return n}
 const sp=()=>{try{localStorage.setItem(K+'.sn',JSON.stringify(SN));localStorage.setItem(K+'.lp',LP);localStorage.setItem(K+'.bv',JSON.stringify(BV))}catch(e){}},ls=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
-async function pull(){let c=0;for(;;){const r=await api('/rest/v1/records?select=id,data,deleted,updated_at&order=updated_at.asc&limit=1000&updated_at=gt.'+encodeURIComponent(LP));if(!r||!r.ok)throw new Error('pull');const rows=await r.json(),cur=items();
+async function pull(){let c=0;for(;;){const r=await api('/rest/v1/records?select=id,data,deleted,updated_at&order=updated_at.asc&limit=1000&updated_at=gt.'+encodeURIComponent(LP));if(!r||!r.ok)throw await fe(r,'pull');const rows=await r.json(),cur=items();
 for(const x of rows){const k=x.id,l=cur[k],lj=l?JSON.stringify(l):null;LP=x.updated_at;if(!KD[k[0]])continue;if(l?lj!==SN[k]:(k in SN))continue;
 if(x.deleted){if(l){put(k,null);c=1}delete SN[k];delete BV[k];continue}
 const n=put(k,x.data),nj=JSON.stringify(n);if(nj!==lj)c=1;SN[k]=nj;BV[k]=x.updated_at}
@@ -288,16 +302,16 @@ sp();return c}
 async function push(){const cur=items(),up=[],nw=[];
 for(const k in cur){const j=JSON.stringify(cur[k]);if(SN[k]!==j)(BV[k]?up:nw).push({k,j,d:cur[k],del:0})}
 for(const k in SN)if(!(k in cur))(BV[k]?up:nw).push({k,j:null,d:{},del:1});
-for(const x of up){const r=await api('/rest/v1/records?id=eq.'+encodeURIComponent(x.k)+'&updated_at=eq.'+encodeURIComponent(BV[x.k]),{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify({data:x.d,deleted:!!x.del})});if(!r||!r.ok)throw new Error('push');const rows=await r.json();
+for(const x of up){const r=await api('/rest/v1/records?id=eq.'+encodeURIComponent(x.k)+'&updated_at=eq.'+encodeURIComponent(BV[x.k]),{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify({data:x.d,deleted:!!x.del})});if(!r||!r.ok)throw await fe(r,'push');const rows=await r.json();
 if(rows.length){if(x.del){delete SN[x.k];delete BV[x.k]}else{SN[x.k]=x.j;BV[x.k]=rows[0].updated_at}}else if(!CF.some(c=>c.k===x.k))CF.push({k:x.k})}
-for(let i=0;i<nw.length;i+=200){const ch=nw.slice(i,i+200),r=await api('/rest/v1/records?on_conflict=user_id,id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=representation'},body:JSON.stringify(ch.map(x=>({user_id:A.user.id,id:x.k,kind:KD[x.k[0]],data:x.d,deleted:!!x.del})))});if(!r||!r.ok)throw new Error('push');const rows=await r.json();
+for(let i=0;i<nw.length;i+=200){const ch=nw.slice(i,i+200),r=await api('/rest/v1/records?on_conflict=user_id,id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=representation'},body:JSON.stringify(ch.map(x=>({user_id:A.user.id,id:x.k,kind:KD[x.k[0]],data:x.d,deleted:!!x.del})))});if(!r||!r.ok)throw await fe(r,'push');const rows=await r.json();
 for(const x of ch){if(x.del){delete SN[x.k];delete BV[x.k]}else{SN[x.k]=x.j;const y=rows.find(z=>z.id===x.k);if(y)BV[x.k]=y.updated_at}}}
 sp()}
 async function cfShow(){if(!CF.length||D.open)return;const c=CF[0],k=c.k,r=await api('/rest/v1/records?select=id,data,deleted,updated_at&id=eq.'+encodeURIComponent(k)),row=r&&r.ok?(await r.json())[0]:null;
 if(!row){CF.shift();delete BV[k];return cfShow()}
 c.row=row;const cur=items()[k],ds=(d,del)=>del?'удалено':esc(d.title||('Отчёт за неделю '+d.wk))+(k[0]==='g'?' — '+Math.round(pct(ng(d)))+'%':'');
 mo(`<b style="font-size:17px">Конфликт правок</b><p class="m">Эта запись изменена на другом устройстве, пока на этом были несохранённые правки. Выберите, какую версию оставить.</p><div class="cd"><div class="m" style="margin:0">Моя версия (это устройство)</div>${cur?ds(cur):'удалено'}</div><div class="cd"><div class="m" style="margin:0">Версия из облака · ${new Date(row.updated_at).toLocaleString('ru-RU')}</div>${ds(row.data,row.deleted)}</div><div class="sr" style="flex-wrap:wrap"><button class="pr" data-a="cfm">Оставить мою</button><button data-a="cfc">Взять из облака</button></div>`)}
-async function sync(p){if(!A||!S)return;if(busy){again=1;return}busy=1;if(!p)sy('run');try{let c=0;if(p)c=await pull();await push();if(CF.length)await cfShow();sy('ok');if(c){ls();if(!D.open&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))render()}}catch(e){sy(navigator.onLine?'err':'off')}busy=0;if(again){again=0;sync(0)}}
+async function sync(p){if(!A||!S)return;if(busy){again=1;return}busy=1;if(!p)sy('run');try{let c=0;if(p)c=await pull();await push();if(CF.length)await cfShow();sy('ok');if(c){ls();if(!D.open&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))render()}}catch(e){if(navigator.onLine){SE=e instanceof TypeError?'Не удаётся связаться с сервером синхронизации':/^(pull|push|auth)$/.test(e.message)?'':e.message;sy('err')}else sy('off')}busy=0;if(again){again=0;sync(0)}}
 function out(wipe){if(wipe){try{[K,K+'.sn',K+'.lp',K+'.bv',K+'.pin'].forEach(x=>localStorage.removeItem(x))}catch(e){}}try{localStorage.removeItem('pgd.auth')}catch(e){}A=null;S=null;SN={};BV={};CF=[];showAuth()}
 function showAuth(m){if(D.open)D.close();$('nav').hidden=true;document.documentElement.dataset.theme=mq.matches?'dark':'light';
 $('main').innerHTML=`<div class="cd" style="max-width:380px;margin:6vh auto 0"><h1>🎯 Цели на месяц</h1><div class="m">Войдите, чтобы цели и задачи были на всех ваших устройствах.</div><label class="f" for="aem">Почта</label><input id="aem" type="email" autocomplete="email"><label class="f" for="apw">Пароль</label><input id="apw" type="password" autocomplete="current-password" placeholder="не короче 6 символов"><div id="aerr" class="m" style="color:var(--er)">${m||''}</div><div class="sr"><button class="pr" data-a="lg">Войти</button><button data-a="su">Создать аккаунт</button></div></div>`}
