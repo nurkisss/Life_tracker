@@ -74,9 +74,15 @@ details.adv{margin-top:12px;border-top:1px solid var(--bd);padding-top:4px}detai
 .seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.seg button{border-radius:99px;padding:6px 12px;font-size:13.5px}.seg button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 .mood1{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.mood1 span{flex:1 1 100%;font-size:13.5px;color:var(--mu)}.mood1 button{flex:1;font-size:21px;padding:4px 0;min-width:0;line-height:1.2}
 dialog{max-height:calc(100dvh - 24px);overflow:auto}
+/* клиенты */
+.cr{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--bd);cursor:pointer}.cr:first-child{border-top:0}.cgh+.cr{border-top:0}.cr .ci{flex:1;min-width:0}.cr .ci b{font-size:14.5px;overflow-wrap:anywhere}.cr .ci small{display:block;color:var(--mu);font-size:12px;margin-top:2px;overflow-wrap:anywhere}.cr .ci small.od,.od{color:var(--er)}.cr .ci small.nn{color:var(--wr)}.cr .ce{text-align:right;flex:none}.cr .ce b{display:block;font-variant-numeric:tabular-nums;font-size:14px}.cr .ce b.o,b.kw{color:var(--er)}.cr .ce b.w{color:var(--wr)}.cr .ce small{color:var(--mu);font-size:12px}
+.cgh{font-size:12px;color:var(--mu);font-weight:600;padding:10px 0 2px;border-top:1px solid var(--bd)}.cgh:first-child{border-top:0;padding-top:0}
+.kp{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--bd);min-height:44px}.kp:first-of-type{border-top:0}.kp span{flex:1}.kp b{font-variant-numeric:tabular-nums;min-width:60px;text-align:right}.kp b.kok{color:var(--ok)}.kp button{padding:4px 12px;font-size:15px;line-height:1.3;min-width:44px}
+.ktb{width:100%;border-collapse:collapse;font-size:12.5px}.ktb td,.ktb th{padding:5px 3px;text-align:right;border-top:1px solid var(--bd);font-variant-numeric:tabular-nums;white-space:nowrap}.ktb tr:first-child th{border-top:0}.ktb th{color:var(--mu);font-weight:500}.ktb td:first-child{text-align:left;white-space:normal}
+.sl{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--bd);cursor:pointer}.sl:first-of-type{border-top:0}.sl small{display:block;color:var(--mu);font-size:12px}.sl b{font-variant-numeric:tabular-nums;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<nav><button data-a="nv" data-s="ov"><b>◎</b>Сегодня</button><button data-a="nv" data-s="tk"><b>☑</b>Задачи</button><button data-a="nv" data-s="gl"><b>✓</b>Цели</button><button data-a="nv" data-s="fin"><b>₸</b>Деньги</button><button data-a="nv" data-s="more"><b>☰</b>Ещё</button></nav>
+<nav><button data-a="nv" data-s="ov"><b>◎</b>Сегодня</button><button data-a="nv" data-s="tk"><b>☑</b>Задачи</button><button data-a="nv" data-s="cl"><b>👥</b>Клиенты</button><button data-a="nv" data-s="gl"><b>✓</b>Цели</button><button data-a="nv" data-s="fin"><b>₸</b>Деньги</button><button data-a="nv" data-s="more"><b>☰</b>Ещё</button></nav>
 <main></main><div id="lk" hidden></div><dialog id="dlg"></dialog><div id="ts" hidden role="status"></div>
 <script>
 let K='pgd.v1';
@@ -270,7 +276,7 @@ function set(){return hd('Настройки')+acct()+tgc()+pinc()+`<div class="
 <div class="cd"><b>Данные</b><div class="m">${mem?'Хранилище недоступно: данные только в памяти.':'Данные хранятся в этом браузере (localStorage).'}</div><div class="sr" style="flex-wrap:wrap"><button data-a="bkp">Сохранить копию…</button><button data-a="ex">Экспорт JSON</button><button data-a="im">Импорт JSON</button></div></div>
 <div class="cd"><b>Сброс</b><div class="m">Удалит все цели и отчёты без возможности восстановления.</div><button class="dg" data-a="rs">Сбросить всё</button></div>`}
 function ap(){document.documentElement.dataset.theme=S.theme==='auto'?(mq.matches?'dark':'light'):S.theme}
-function render(){ap();const ns=['rp','cal','set','more'].includes(U.s)?'more':U.s;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.s===ns));const g=U.g&&gm(U.g);if(U.g&&!g)U.g=null;$('main').innerHTML=U.s==='gl'?(g?dt(g):gl()):({ov,tk,cal,rp,set,fin,more}[U.s]||ov)();if(U.s==='set'&&A)tgLoad()}
+function render(){ap();const ns=['rp','cal','set','more'].includes(U.s)?'more':U.s;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.s===ns));const g=U.g&&gm(U.g);if(U.g&&!g)U.g=null;$('main').innerHTML=U.s==='gl'?(g?dt(g):gl()):({ov,tk,cal,rp,set,fin,more,cl:crmScr}[U.s]||ov)();if(U.s==='set'&&A)tgLoad()}
 /* задачи */
 const WD=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],RP={once:'Один раз',daily:'Каждый день',workdays:'По будням (Пн–Пт)',weekly:'По дням недели',ndays:'Каждые N дней',monthly:'Каждый месяц'},tkm=id=>S.tasks.find(t=>t.id===id),
 wdOf=s=>{const[y,m,d]=s.split('-').map(Number);return(new Date(y,m-1,d).getDay()+6)%7};
@@ -429,7 +435,7 @@ cp(){const t=gi('xj');t.select();let o=0;try{o=document.execCommand('copy')}catc
 im(){mo(`<b style="font-size:17px">Импорт JSON</b><input type="file" accept=".json,application/json" data-ch="file" style="margin-top:8px"><textarea id="ij" placeholder="или вставьте JSON сюда" style="margin-top:8px;min-height:140px"></textarea><div id="ie" class="m" style="color:var(--er)"></div><div class="sr" style="justify-content:flex-end"><button data-a="cx">Отмена</button><button class="pr" data-a="imp">Импортировать</button></div>`)},
 imp(){let o;try{o=JSON.parse(gi('ij').value)}catch(e){gi('ie').textContent='Некорректный JSON';return}
 if(!ok(o)){gi('ie').textContent='Неверная структура: нужны v=1, goals[], reports[] и корректные цели (даты, тип)';return}
-ask('Заменить текущие данные импортированными?',()=>{S={v:1,theme:['auto','light','dark'].includes(o.theme)?o.theme:S.theme,goals:o.goals.map(ng),tasks:(Array.isArray(o.tasks)?o.tasks:[]).map(nt),focus:(Array.isArray(o.focus)?o.focus:[]).filter(f=>f&&f.id&&+f.ts),days:(Array.isArray(o.days)?o.days:[]).filter(x=>x&&DRE.test(x.d||'')),money:(Array.isArray(o.money)?o.money:[]).filter(x=>x&&x.id&&DRE.test(x.d||'')&&+x.v>0),pots:(Array.isArray(o.pots)?o.pots:[]).filter(x=>x&&x.id&&x.title),budget:o.budget&&typeof o.budget==='object'?o.budget:null,reports:o.reports.filter(r=>r&&DRE.test(r.wk||'')).map(r=>({wk:r.wk,moved:String(r.moved||''),done:String(r.done||''),fail:String(r.fail||''),why:String(r.why||''),next:String(r.next||''),ts:r.ts||0}))};save();U.g=null;render();toast('Импорт выполнен')})},
+ask('Заменить текущие данные импортированными?',()=>{S={v:1,theme:['auto','light','dark'].includes(o.theme)?o.theme:S.theme,goals:o.goals.map(ng),tasks:(Array.isArray(o.tasks)?o.tasks:[]).map(nt),focus:(Array.isArray(o.focus)?o.focus:[]).filter(f=>f&&f.id&&+f.ts),days:(Array.isArray(o.days)?o.days:[]).filter(x=>x&&DRE.test(x.d||'')),money:(Array.isArray(o.money)?o.money:[]).filter(x=>x&&x.id&&DRE.test(x.d||'')&&+x.v>0),pots:(Array.isArray(o.pots)?o.pots:[]).filter(x=>x&&x.id&&x.title),budget:o.budget&&typeof o.budget==='object'?o.budget:null,clients:Array.isArray(o.clients)?o.clients.filter(x=>x&&x.shop).map(ncl):S.clients||[],sales:Array.isArray(o.sales)?o.sales.filter(x=>x&&x.id&&DRE.test(x.d||'')):S.sales||[],plans:Array.isArray(o.plans)?o.plans.filter(x=>x&&x.id):S.plans||[],reports:o.reports.filter(r=>r&&DRE.test(r.wk||'')).map(r=>({wk:r.wk,moved:String(r.moved||''),done:String(r.done||''),fail:String(r.fail||''),why:String(r.why||''),next:String(r.next||''),ts:r.ts||0}))};save();U.g=null;render();toast('Импорт выполнен')})},
 rs(){ask('Удалить все цели и отчёты? Это нельзя отменить.',()=>{S={v:1,theme:S.theme,goals:[],tasks:[],reports:[],focus:[],days:[],money:[],pots:[],budget:null};U.g=null;save();render();toast('Данные сброшены')})}};
 document.addEventListener('click',ev=>{const e=ev.target.closest('[data-a]');if(e&&act[e.dataset.a])act[e.dataset.a](e,ev)});
 document.addEventListener('change',ev=>{const t=ev.target,c=t.dataset.ch;if(!c)return;
@@ -446,7 +452,7 @@ else if(c==='file'&&t.files[0]){const r=new FileReader();r.onload=()=>{gi('ij').
 if(mq.addEventListener)mq.addEventListener('change',()=>{if(S&&S.theme==='auto')ap()});
 try{localStorage.setItem('pgd.t','1');localStorage.removeItem('pgd.t')}catch(e){mem=1}
 /* облако: вход и синхронизация (Supabase, без библиотек) */
-const SB={u:'https://dezmbvsydyindluxlink.supabase.co',k:'sb_publishable_IMZLToekEdMAGSCwueM4VQ_olIpdQ6_'},LP0='1970-01-01T00:00:00Z',KD={g:'goal',t:'task',r:'report',f:'focus',d:'day',e:'money',p:'pot',b:'budget'},
+const SB={u:'https://dezmbvsydyindluxlink.supabase.co',k:'sb_publishable_IMZLToekEdMAGSCwueM4VQ_olIpdQ6_'},LP0='1970-01-01T00:00:00Z',KD={g:'goal',t:'task',r:'report',f:'focus',d:'day',e:'money',p:'pot',b:'budget',c:'client',s:'sale',m:'salesplan'},
 SYS={ok:['✓','Синхронизировано'],run:['⟳','Синхронизация…'],off:['○','Нет сети — изменения сохранены на устройстве'],err:['⚠','Ошибка синхронизации — повторю позже']};
 let SE='',A=null,SN={},BV={},CF=[],LK={n:0,u:0},hid=0,LP=LP0,SYK='run',busy=0,again=0,pt;
 try{A=JSON.parse(localStorage.getItem('pgd.auth'))}catch(e){}
@@ -458,8 +464,8 @@ function setA(j){A={access_token:j.access_token,refresh_token:j.refresh_token,ex
 const trr=e=>{const m=e.message||'';return /Invalid login/i.test(m)?'Неверная почта или пароль':/already registered/i.test(m)?'Эта почта уже зарегистрирована — нажмите «Войти»':/at least|short|weak/i.test(m)?'Пароль слишком простой или короткий (минимум 6 символов)':/valid email|invalid.*email/i.test(m)?'Проверьте адрес почты':/signups? not allowed|signups? disabled/i.test(m)?'Регистрация сейчас закрыта':/rate limit/i.test(m)?'Слишком много попыток, подождите немного':/fetch|network/i.test(m)?'Нет соединения с интернетом':m};
 async function refresh(){try{setA(await auth('token?grant_type=refresh_token',{refresh_token:A.refresh_token}))}catch(e){if(e.http===400||e.http===401)out(0);throw e}}
 async function api(p,o={}){for(let n=0;n<2;n++){if(!A)throw new Error('auth');if(n||A.expires_at-Date.now()/1000<60)await refresh();const r=await fetch(SB.u+p,{...o,headers:{apikey:SB.k,Authorization:'Bearer '+A.access_token,'Content-Type':'application/json',...o.headers}});if(r.status!==401||n)return r}}
-function items(){const m={};S.goals.forEach(g=>m['g:'+g.id]=g);S.tasks.forEach(t=>m['t:'+t.id]=t);S.reports.forEach(r=>m['r:'+r.wk]=r);S.focus.forEach(f=>m['f:'+f.id]=f);S.days.forEach(x=>m['d:'+x.d]=x);S.money.forEach(x=>m['e:'+x.id]=x);S.pots.forEach(x=>m['p:'+x.id]=x);if(S.budget)m['b:main']=S.budget;return m}
-function put(k,d){const ty=k[0],id=k.slice(2);if(ty==='b'){S.budget=d===null?null:{id:'main',lim:d&&typeof d.lim==='object'?d.lim:{}};return S.budget}const arr=ty==='g'?S.goals:ty==='t'?S.tasks:ty==='f'?S.focus:ty==='d'?S.days:ty==='e'?S.money:ty==='p'?S.pots:S.reports,f=ty==='r'?'wk':ty==='d'?'d':'id',i=arr.findIndex(x=>x[f]===id);if(d===null){if(i>=0)arr.splice(i,1);return}const n=ty==='g'?ng(d):ty==='t'?nt(d):d;if(i>=0)arr[i]=n;else arr.push(n);return n}
+function items(){const m={};S.goals.forEach(g=>m['g:'+g.id]=g);S.tasks.forEach(t=>m['t:'+t.id]=t);S.reports.forEach(r=>m['r:'+r.wk]=r);S.focus.forEach(f=>m['f:'+f.id]=f);S.days.forEach(x=>m['d:'+x.d]=x);S.money.forEach(x=>m['e:'+x.id]=x);S.pots.forEach(x=>m['p:'+x.id]=x);if(S.budget)m['b:main']=S.budget;crm();S.clients.forEach(x=>m['c:'+x.id]=x);S.sales.forEach(x=>m['s:'+x.id]=x);S.plans.forEach(x=>m['m:'+x.id]=x);return m}
+function put(k,d){const ty=k[0],id=k.slice(2);if(ty==='b'){S.budget=d===null?null:{id:'main',lim:d&&typeof d.lim==='object'?d.lim:{}};return S.budget}if(ty==='c'||ty==='s'||ty==='m'){crm();const ar=ty==='c'?S.clients:ty==='s'?S.sales:S.plans,j=ar.findIndex(x=>x.id===id);if(d===null){if(j>=0)ar.splice(j,1);return}const n=ty==='c'?ncl(d):d;if(j>=0)ar[j]=n;else ar.push(n);return n}const arr=ty==='g'?S.goals:ty==='t'?S.tasks:ty==='f'?S.focus:ty==='d'?S.days:ty==='e'?S.money:ty==='p'?S.pots:S.reports,f=ty==='r'?'wk':ty==='d'?'d':'id',i=arr.findIndex(x=>x[f]===id);if(d===null){if(i>=0)arr.splice(i,1);return}const n=ty==='g'?ng(d):ty==='t'?nt(d):d;if(i>=0)arr[i]=n;else arr.push(n);return n}
 const sp=()=>{try{localStorage.setItem(K+'.sn',JSON.stringify(SN));localStorage.setItem(K+'.lp',LP);localStorage.setItem(K+'.bv',JSON.stringify(BV))}catch(e){}},ls=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 async function pull(){let c=0;for(;;){const r=await api('/rest/v1/records?select=id,data,deleted,updated_at&order=updated_at.asc&limit=1000&user_id=eq.'+A.user.id+'&updated_at=gt.'+encodeURIComponent(LP));if(!r||!r.ok)throw await fe(r,'pull');const rows=await r.json(),cur=items();
 for(const x of rows){const k=x.id,l=cur[k],lj=l?JSON.stringify(l):null;LP=x.updated_at;if(!KD[k[0]])continue;if(l?lj!==SN[k]:(k in SN))continue;
@@ -472,12 +478,13 @@ for(const k in cur){const j=JSON.stringify(cur[k]);if(SN[k]!==j)(BV[k]?up:nw).pu
 for(const k in SN)if(!(k in cur))(BV[k]?up:nw).push({k,j:null,d:{},del:1});
 for(const x of up){const r=await api('/rest/v1/records?user_id=eq.'+A.user.id+'&id=eq.'+encodeURIComponent(x.k)+'&updated_at=eq.'+encodeURIComponent(BV[x.k]),{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify({data:x.d,deleted:!!x.del})});if(!r||!r.ok)throw await fe(r,'push');const rows=await r.json();
 if(rows.length){if(x.del){delete SN[x.k];delete BV[x.k]}else{SN[x.k]=x.j;BV[x.k]=rows[0].updated_at}}else if(!CF.some(c=>c.k===x.k))CF.push({k:x.k})}
-for(let i=0;i<nw.length;i+=200){const ch=nw.slice(i,i+200),r=await api('/rest/v1/records?on_conflict=user_id,id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=representation'},body:JSON.stringify(ch.map(x=>({user_id:A.user.id,id:x.k,kind:KD[x.k[0]],data:x.d,deleted:!!x.del})))});if(!r||!r.ok)throw await fe(r,'push');const rows=await r.json();
-for(const x of ch){if(x.del){delete SN[x.k];delete BV[x.k]}else{SN[x.k]=x.j;const y=rows.find(z=>z.id===x.k);if(y)BV[x.k]=y.updated_at}}}
+const pnw=async L=>{for(let i=0;i<L.length;i+=200){const ch=L.slice(i,i+200),r=await api('/rest/v1/records?on_conflict=user_id,id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=representation'},body:JSON.stringify(ch.map(x=>({user_id:A.user.id,id:x.k,kind:KD[x.k[0]],data:x.d,deleted:!!x.del})))});if(!r||!r.ok)throw await fe(r,'push');const rows=await r.json();
+for(const x of ch){if(x.del){delete SN[x.k];delete BV[x.k]}else{SN[x.k]=x.j;const y=rows.find(z=>z.id===x.k);if(y)BV[x.k]=y.updated_at}}}},isC=x=>'csm'.includes(x.k[0]);
+await pnw(nw.filter(x=>!isC(x)));const nwC=nw.filter(isC);if(nwC.length){try{await pnw(nwC);if(CRE){CRE='';if(U.s==='cl'&&!D.open)render()}}catch(e){if(e instanceof TypeError||e.message==='auth')throw e;sp();const was=CRE;CRE=e.message||'ошибка сервера';if(!was&&U.s==='cl'&&!D.open)render()}}
 sp()}
 async function cfShow(){if(!CF.length||D.open)return;const c=CF[0],k=c.k,r=await api('/rest/v1/records?select=id,data,deleted,updated_at&user_id=eq.'+A.user.id+'&id=eq.'+encodeURIComponent(k)),row=r&&r.ok?(await r.json())[0]:null;
 if(!row){CF.shift();delete BV[k];return cfShow()}
-c.row=row;const cur=items()[k],ds=(d,del)=>del?'удалено':esc(d.title||('Отчёт за неделю '+d.wk))+(k[0]==='g'?' — '+Math.round(pct(ng(d)))+'%':'');
+c.row=row;const cur=items()[k],ds=(d,del)=>del?'удалено':esc(d.title||d.shop||(d.v?'Оплата '+d.v+' ₸':'')||('Отчёт за неделю '+d.wk))+(k[0]==='g'?' — '+Math.round(pct(ng(d)))+'%':'');
 mo(`<b style="font-size:17px">Конфликт правок</b><p class="m">Эта запись изменена на другом устройстве, пока на этом были несохранённые правки. Выберите, какую версию оставить.</p><div class="cd"><div class="m" style="margin:0">Моя версия (это устройство)</div>${cur?ds(cur):'удалено'}</div><div class="cd"><div class="m" style="margin:0">Версия из облака · ${new Date(row.updated_at).toLocaleString('ru-RU')}</div>${ds(row.data,row.deleted)}</div><div class="sr" style="flex-wrap:wrap"><button class="pr" data-a="cfm">Оставить мою</button><button data-a="cfc">Взять из облака</button></div>`)}
 async function sync(p){if(!A||!S)return;if(busy){again=1;return}busy=1;if(!p)sy('run');try{let c=0;if(p){c=await pull();if(autoRec()){ls();c=1}if(migrLim()){ls();c=1}}await push();if(CF.length)await cfShow();sy('ok');if(TM&&TM.tm&&TM.tm.length)tmPub();if(c){ls();if(!D.open&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))render()}}catch(e){if(navigator.onLine){SE=e instanceof TypeError?'Не удаётся связаться с сервером синхронизации':/^(pull|push|auth)$/.test(e.message)?'':e.message;sy('err')}else sy('off')}busy=0;if(again){again=0;sync(0)}}
 function out(wipe){TGH='';TGR=null;FT=null;TM=null;U.mv=null;if(wipe){try{[K,K+'.sn',K+'.lp',K+'.bv',K+'.pin'].forEach(x=>localStorage.removeItem(x))}catch(e){}}try{localStorage.removeItem('pgd.auth')}catch(e){}A=null;S=null;SN={};BV={};CF=[];showAuth()}
@@ -852,7 +859,7 @@ const moodTxt=x.mood?`<button data-a="moode" aria-label="Изменить нас
 let h=hd('Сегодня')+`<div class="sub">${DWN[now.getDay()]}, ${now.getDate()} ${MG[now.getMonth()]}${moodTxt}</div>`+qaBox();
 if(rw.length)h+=`<div class="cd" style="border-color:var(--ok)"><b>🎁 Награда заслужена</b>${rw.map(g=>`<div class="mi" data-a="open" ${ID(g)}><div>${esc(g.reward)}<small>за «${esc(g.title)}»</small></div><button data-a="rgot" ${ID(g)}>Получил ✓</button></div>`).join('')}</div>`;
 if(cand.length&&el>=75)h+=`<div class="cd" style="border-color:var(--ac)"><div class="row" style="align-items:center"><div style="flex:1;min-width:0"><b>Месяц заканчивается</b><div class="m" style="margin:2px 0 0">Незавершённых целей: ${cand.length}. Перенести на ${nxm(ym+'-01')[2].toLowerCase()}?</div></div><button class="pr" data-a="cpall">Перенести</button></div></div>`;
-h+=limBlock();
+h+=limBlock();h+=kpiCard();
 h+=`<div class="cd"><div class="ch2"><b>Задачи</b><span>${ts.length?dc+' из '+ts.length:''}</span></div>${ts.length?`<div class="bar" style="height:5px;margin:2px 0 6px"><i class="${dc===ts.length?'d':''}" style="width:${dc/ts.length*100}%"></i></div>`:''}${od.map(t=>trow2(t,t.date,{od:1,m:'просрочено с '+sd(t.date),btn:`<button class="x" data-a="tmv" ${ID(t)}>→ сегодня</button>`})).join('')}${ts.map(t=>trow2(t,td)).join('')}${!ts.length&&!od.length?'<div class="m" style="margin:6px 0 2px">На сегодня задач нет. Добавьте строкой выше.</div>':''}</div>`;
 if(!(x.mood&&x.energy)||U.me){const r=(k,ic,l)=>`<div class="mood1"><span>${l}</span>${ic.map((e,i)=>`<button data-a="mood" data-k="${k}" data-v="${i+1}" class="${x[k]===i+1?'on':''}" aria-label="${l}: ${i+1} из 5">${e}</button>`).join('')}</div>`;h+=`<div class="cd">${!x.mood||U.me?r('mood',MO,'Как настроение?'):''}${x.mood&&(!x.energy||U.me)?r('energy',EN,'А энергия?'):''}</div>`}
 h+=`<div class="cd"><div class="ch2"><b>Цели</b><button class="lk" data-a="nv" data-s="gl">Все →</button></div>${gOpen.length?gOpen.slice(0,6).map(gRow).join(''):`<div class="m" style="margin:6px 0">${gAll.length?'Все цели месяца выполнены 🎉':'Целей на этот месяц нет.'}</div>`}${gOpen.length>6?`<div class="m" style="margin:6px 0 0">и ещё ${gOpen.length-6}…</div>`:''}${gDone?`<div class="m" style="margin:8px 0 0">✅ Выполнено в этом месяце: ${gDone}</div>`:''}${!gAll.length?'<button class="pr" data-a="new" style="margin-top:4px">+ Поставить цель</button>':''}</div>`;
@@ -868,6 +875,166 @@ ${d===td&&!tf?limBlock():''}
 <div class="cd"><div class="ch2"><b>${d===td?'План на сегодня':WD[wdOf(d)]+', '+fd(d)}</b><span>${ts.length?dc+' из '+ts.length:''}</span></div>${ts.length?`<div class="bar" style="height:5px;margin:2px 0 6px"><i class="${dc===ts.length?'d':''}" style="width:${dc/ts.length*100}%"></i></div>`:''}${od.map(t=>trow2(t,t.date,{od:1,m:'просрочено с '+sd(t.date),btn:`<button class="x" data-a="tmv" ${ID(t)}>→ сегодня</button>`})).join('')}${ts.map(t=>trow2(t,d)).join('')}${!ts.length&&!od.length?'<div class="m" style="margin:6px 0 2px">На этот день задач нет.</div>':''}</div>
 <details class="cd"><summary>Все задачи и повторы (${aT.length})</summary>${aT.length?`<div data-dg="tasks" style="margin-top:6px">${aT.map(t=>lr(t,1)).join('')}</div>`:'<div class="m">Активных задач нет.</div>'}${fT.length?`<details style="margin-top:8px"><summary>Выполненные разовые (${fT.length})</summary>${fT.map(t=>lr(t)).join('')}</details>`:''}</details>`}
 act.tdg=e=>{U.td=e.dataset.k;render()};act.tdw=e=>{U.td=addD(U.td,+e.dataset.k);render()};act.tfs=e=>{U.tf=e.dataset.k;render()};
+/* ===== клиенты Tasbaqa: база, оплаты, продажи, KPI ===== */
+const CST={trial:['Пробный','p'],act:['Активный','d'],think:['Думает','n'],lapse:['Не продлил','o'],gone:['Ушёл','z']},
+CTAR=['Старт','Про','Макс'],CTAG='клиенты',STY={new:'Новый',rn:'Продление'},
+KPM=[['dl','Наборы',50],['dz','Дозвоны',25],['ql','Квал-лиды',7]],KPA=[['tr','Новые пробные',3],['py','Оплаты новых',1]];
+let CRE='';
+function crm(){if(!S)return;S.clients=Array.isArray(S.clients)?S.clients:[];S.sales=Array.isArray(S.sales)?S.sales:[];S.plans=Array.isArray(S.plans)?S.plans:[]}
+const cm=id=>S.clients.find(c=>c.id===id),
+addM=(s,k)=>{const[y,m,d]=s.split('-').map(Number),x=new Date(y,m-1+k,1),dim=new Date(x.getFullYear(),x.getMonth()+1,0).getDate();return iso(new Date(x.getFullYear(),x.getMonth(),Math.min(d,dim)))},
+cLeft=c=>c.end?dn(c.end)-dn(TD()):null,
+cOpen=c=>{const ids=c.grp?S.clients.filter(x=>x.grp===c.grp).map(x=>x.id):[c.id];return S.tasks.filter(t=>ids.includes(t.cl)&&t.rep==='once'&&!tdn(t,t.date)).sort((a,b)=>a.date.localeCompare(b.date))},
+stT=t=>t.title.replace(/^📞 .*? — /,''),
+whenC=d=>{const td=TD();return d===td?'сегодня':d===addD(td,1)?'завтра':d<td?'просрочено с '+sd(d):sd(d)},
+phD=p=>{let d=String(p||'').replace(/\D/g,'');if(d.length===11&&d[0]==='8')d='7'+d.slice(1);if(d.length===10)d='7'+d;return d},
+grpOf=c=>c.grp?S.clients.filter(x=>x.grp===c.grp):[c],
+cSales=c=>S.sales.filter(s=>(s.cl||[]).includes(c.id)).sort((a,b)=>b.d.localeCompare(a.d)),
+ncl=c=>{const n={shop:'',nm:'',ph:'',st:'act',tar:'',end:'',grp:'',src:'',note:'',...c};n.id=String(n.id||uid());if(!CST[n.st])n.st='act';if(n.end&&!DRE.test(n.end))n.end='';if(n.trial&&!DRE.test(n.trial))delete n.trial;return n};
+/* задачи по клиенту: обычные задачи приложения (видны в «Сегодня» и в Telegram) */
+function cTask(c,title,date,auto){const t=nt({title:'📞 '+c.shop+' — '+title,rep:'once',date,tags:[CTAG],ord:Math.max(0,...S.tasks.map(x=>x.ord||0))+1});t.cl=c.id;if(auto)t.ca=auto;S.tasks.push(t);return t}
+function cDrop(c,kinds){S.tasks=S.tasks.filter(t=>!(t.cl===c.id&&t.ca&&(!kinds||kinds.includes(t.ca))&&!tdn(t,t.date)))}
+function rnStep(c){cDrop(c,['rn']);if(!c.end||(c.st!=='act'&&c.st!=='trial'))return;const g=c.grp?grpOf(c).filter(x=>x.id!==c.id&&x.end===c.end&&(x.st==='act'||x.st==='trial')):[];if(g.length&&S.tasks.some(t=>t.ca==='rn'&&!tdn(t,t.date)&&g.some(x=>x.id===t.cl)))return;const d=addD(c.end,-3);cTask(c,'напомнить о продлении (подписка до '+sd(c.end)+')'+(g.length?', вместе с '+g.map(x=>x.shop).join(', '):''),d<TD()?TD():d,'rn')}
+function stSteps(c,prev){const td=TD();
+if(c.st==='trial'){cDrop(c,['th','lp','tr']);const s=c.trial||td;[['пробный, день 1: настроить бота вместе',0],['пробный, день 2: прислать результат бота',1],['пробный, день 3: итог и счёт',2]].forEach(([t,k])=>{const d=addD(s,k);if(d>=td)cTask(c,t,d,'tr')})}
+else if(c.st==='think'){cDrop(c,['th','tr','lp']);[['касание: новая функция или результат клиента',2],['касание: напомнить о себе',5],['последнее касание, узнать решение',14]].forEach(([t,k])=>cTask(c,t,addD(td,k),'th'))}
+else if(c.st==='lapse'){cDrop(c,['rn','tr','th','wk']);cTask(c,'узнать причину, предложить вернуться',addD(td,3),'lp')}
+else if(c.st==='gone')cDrop(c);
+if(c.st!==prev||c.st==='act')rnStep(c)}
+/* KPI дня — хранится в записи дня (синхронизируется как настроение) */
+const kpDay=d=>{const x=dayOf(d);return x&&x.kp||{}},
+kpAuto=(k,d)=>k==='tr'?S.clients.filter(c=>c.trial===d).length:S.sales.filter(s=>s.d===d&&s.typ==='new').length,
+kpV=(k,d)=>k==='tr'||k==='py'?kpAuto(k,d):+kpDay(d)[k]||0,
+plOf=ym=>S.plans.find(p=>p.id===ym)||{},
+kpT=(k,ym)=>{const all=[...KPM,...KPA],def=all.find(x=>x[0]===k)[2];const ps=[...S.plans].filter(p=>p.id<=ym&&p.k&&p.k[k]!=null).sort((a,b)=>b.id.localeCompare(a.id));return ps.length?+ps[0].k[k]:def};
+function kpRows(d,ro){const ym=d.slice(0,7);return [...KPM,...KPA].map(([k,l])=>{const v=kpV(k,d),t=kpT(k,ym),auto=k==='tr'||k==='py';return `<div class="kp"><span>${l}${auto?' <small class="m">авто</small>':''}</span><b class="${v>=t?'kok':''}">${v} / ${t}</b>${auto||ro?'':`<button data-a="kpm" data-k="${k}" data-d="${d}" aria-label="Минус">−</button><button class="pr" data-a="kpp" data-k="${k}" data-d="${d}" aria-label="Плюс">+1</button>`}</div>`}).join('')}
+function kpiCard(){crm();const td=TD();if(!S.clients.length&&!Object.keys(kpDay(td)).length)return '';return `<div class="cd"><div class="ch2"><b>KPI дня</b><button class="lk" data-a="ckp">Неделя →</button></div>${kpRows(td)}</div>`}
+act.ckp=()=>{U.s='cl';U.ct='kp';U.g=null;render();scrollTo(0,0)};act.kpp=e=>kpAdd(e.dataset.k,e.dataset.d,1);act.kpm=e=>kpAdd(e.dataset.k,e.dataset.d,-1);
+function kpAdd(k,d,n){hap();let x=dayOf(d);if(!x){x={d};S.days.push(x)}x.kp={...(x.kp||{})};x.kp[k]=Math.max(0,(+x.kp[k]||0)+n);if(!x.kp[k])delete x.kp[k];if(!Object.keys(x.kp).length)delete x.kp;save();render()}
+/* экран «Клиенты» */
+function crmScr(){crm();const t=U.ct||'cl';return hd('Клиенты',t==='cl'?'<button class="pr" data-a="cnew" title="Новый клиент" aria-label="Новый клиент">+</button>':t==='sl'?'<button data-a="cplan">План</button>':'')+`<div class="sg" style="margin-bottom:12px">${[['cl','База'],['sl','Продажи'],['kp','KPI']].map(([k,n])=>`<button data-a="ctab" data-k="${k}" class="${t===k?'on':''}">${n}</button>`).join('')}</div>`+(CRE?`<div class="cd" style="border-color:var(--er)"><b>Клиенты пока сохраняются только на этом устройстве</b><div class="m" style="margin-bottom:0">Облако не приняло записи клиентов: ${esc(CRE)}</div></div>`:'')+(t==='sl'?clSales():t==='kp'?clKpi():clList())}
+act.ctab=e=>{U.ct=e.dataset.k;render()};
+act.cfs=e=>{U.cf=e.dataset.k;render()};
+function cRow(c){const l=cLeft(c),nx=cOpen(c)[0],st=CST[c.st];
+const nxs=c.st==='gone'?'':nx?`<small class="${nx.date<TD()?'od':''}">→ ${esc(stT(nx))} · ${whenC(nx.date)}</small>`:'<small class="nn">нет следующего шага</small>';
+return `<div class="cr" data-a="copen" ${ID(c)}><div class="ci"><b>${esc(c.shop)}</b> <span class="bg ${st[1]}">${st[0]}</span>${c.tar?` <span class="tag">${esc(c.tar)}</span>`:''}<small>${c.nm?esc(c.nm):'имя не указано'}${c.ph?' · '+esc(c.ph):''}</small>${nxs}</div><div class="ce">${c.end?`<b class="${l<0?'o':l<=3?'o':l<=7?'w':''}">${l<0?'истекла':l===0?'сегодня':pl(l)}</b><small>до ${sd(c.end)}</small>`:'<small>нет даты</small>'}</div></div>`}
+function clList(){const f=U.cf||'',all=S.clients,cnt=k=>all.filter(c=>c.st===k).length,
+a=all.filter(c=>f?c.st===f:c.st!=='gone'),gEnd={};a.forEach(c=>{if(c.grp){const e=c.end||'9999';if(!gEnd[c.grp]||e<gEnd[c.grp])gEnd[c.grp]=e}});
+const key=c=>(c.grp?gEnd[c.grp]:c.end||'9999')+'|'+(c.grp||'~')+'|'+(c.end||'9999')+'|'+c.shop.toLowerCase();a.sort((x,y)=>key(x).localeCompare(key(y)));
+const soon=all.filter(c=>(c.st==='act'||c.st==='trial')&&c.end&&cLeft(c)<=3).length,noStep=all.filter(c=>c.st!=='gone'&&!cOpen(c).length).length;
+let rows='',lg='';for(const c of a){if(c.grp&&c.grp!==lg)rows+=`<div class="cgh">👥 ${esc(c.grp)} — один владелец</div>`;lg=c.grp||'';rows+=cRow(c)}
+return `<div class="chipx"><button data-a="cfs" data-k="" class="${f?'':'on'}">Все (${all.filter(c=>c.st!=='gone').length})</button>${Object.entries(CST).filter(([k])=>cnt(k)).map(([k,v])=>`<button data-a="cfs" data-k="${k}" class="${f===k?'on':''}">${v[0]} (${cnt(k)})</button>`).join('')}</div>`+
+(all.length?`<div class="cd"><div class="fin3"><div><b>${all.filter(c=>c.st==='act').length}</b><small>активных</small></div><div><b class="${soon?'kw':''}">${soon}</b><small>продление ≤ 3 дн.</small></div><div><b class="${noStep?'kw':''}">${noStep}</b><small>без следующего шага</small></div></div></div>`:'')+
+(a.length?`<div class="cd">${rows}</div>`:`<div class="cd m">${all.length?'В этом статусе клиентов нет.':'Клиентов пока нет. Нажмите «+», чтобы добавить, или импортируйте базу ниже.'}</div>`)+
+`<div class="sr" style="justify-content:flex-end;margin-top:4px"><button data-a="cimp">Импорт клиентов</button></div>`}
+/* карточка клиента */
+function cCard(c){const st=CST[c.st],l=cLeft(c),op=cOpen(c),ss=cSales(c),g=c.grp?grpOf(c).filter(x=>x!==c):[],ph=phD(c.ph);
+return `<div class="row"><b style="font-size:18px;flex:1">${esc(c.shop)}</b><button data-a="cx" aria-label="Закрыть">✕</button></div>
+<div class="m" style="margin-top:2px"><span class="bg ${st[1]}">${st[0]}</span>${c.tar?` <span class="tag">${esc(c.tar)}</span>`:''} ${c.nm?esc(c.nm):'имя не указано'}${c.ph?' · '+esc(c.ph):''}</div>
+${g.length?`<div class="m">👥 ${esc(c.grp)}: вместе с ${g.map(x=>esc(x.shop)).join(', ')}</div>`:''}
+<div class="sr" style="flex-wrap:wrap;margin:8px 0">${ph?`<a class="btn" href="tel:+${ph}">📞 Позвонить</a><a class="btn" href="https://wa.me/${ph}" target="_blank" rel="noopener">WhatsApp</a>`:''}<button class="pr" data-a="cpay" ${ID(c)}>₸ Оплатил</button></div>
+<div class="cd" style="margin:8px 0">${c.end?`Подписка до <b>${fd(c.end)}</b> · ${l<0?'<span style="color:var(--er)">истекла '+pl(-l)+' назад</span>':(l===0?'заканчивается сегодня':'осталось '+pl(l))}`:'Дата окончания подписки не указана'}${c.trial?`<div class="m" style="margin:4px 0 0">Пробный с ${fd(c.trial)}</div>`:''}</div>
+<b>Следующие шаги</b>${op.length?op.map(t=>`<div class="sr" style="justify-content:space-between;border-top:1px solid var(--bd);padding:6px 0"><span style="flex:1"><span class="${t.date<TD()?'od':''}">${whenC(t.date)}</span> — ${esc(stT(t))}</span><button data-a="cdone" data-id="${esc(t.id)}" aria-label="Выполнено">✓</button><button data-a="ctdel" data-id="${esc(t.id)}" aria-label="Удалить шаг">✕</button></div>`).join(''):'<div class="m" style="color:var(--wr)">Нет запланированного шага — добавьте ниже.</div>'}
+<div class="chips">${['Позвонить','Написать в WhatsApp','Выставить счёт','Показать функцию'].map(x=>`<button data-a="cstx" data-k="${x}">${x}</button>`).join('')}</div>
+<div class="grid" style="grid-template-columns:1.6fr 1fr;margin-top:6px"><input id="csx" placeholder="Что сделать"><input type="date" id="csd" value="${addD(TD(),1)}"></div>
+<div class="chips">${[['Сегодня',0],['Завтра',1],['+3 дня',3],['+7 дней',7]].map(([n,k])=>`<button data-a="csdd" data-k="${k}">${n}</button>`).join('')}<button class="pr" data-a="cstep" ${ID(c)} style="margin-left:auto">Добавить шаг</button></div>
+<label class="f" for="cnote">Заметки</label><textarea id="cnote" data-ch="cnote" data-id="${esc(c.id)}">${esc(c.note)}</textarea>
+${ss.length?`<b style="display:block;margin-top:12px">Оплаты</b>${ss.map(s=>`<div class="sl" data-a="sed" ${ID(s)}><div>${fd(s.d)} · ${STY[s.typ]||''}${s.tar?' · '+esc(s.tar):''}${(s.cl||[]).length>1?'<small>за '+(s.cl.length)+' магазина</small>':''}</div><b>${tg2(s.v)}</b></div>`).join('')}`:''}
+<div class="sr" style="justify-content:space-between;margin-top:14px"><button class="dg" data-a="cdel" ${ID(c)}>Удалить</button><button data-a="ced" ${ID(c)}>Редактировать</button></div>`}
+act.copen=e=>{U.co=e.dataset.id;mo(cCard(cm(e.dataset.id)))};
+const cRe=()=>{const c=U.co&&cm(U.co);if(c&&D.open)mo(cCard(c))};
+act.cdone=e=>{const t=tkm(e.dataset.id);if(t){t.done[t.date]=1;save();render();toast('Шаг выполнен')}cRe()};
+act.ctdel=e=>{S.tasks=S.tasks.filter(t=>t.id!==e.dataset.id);save();render();cRe()};
+{const _ted=act.ted;act.ted=e=>{const t=tkm(e.dataset.id),c=t&&t.cl&&cm(t.cl);if(c){U.co=c.id;mo(cCard(c))}else _ted(e)}}
+act.cstx=e=>{gi('csx').value=e.dataset.k;gi('csx').focus()};
+act.csdd=e=>{gi('csd').value=addD(TD(),+e.dataset.k)};
+act.cstep=e=>{const c=cm(e.dataset.id),t=gi('csx').value.trim(),d=gi('csd').value;if(!t){toast('Напишите, что сделать');gi('csx').focus();return}if(!DRE.test(d)){toast('Укажите дату');return}cTask(c,t.charAt(0).toLowerCase()+t.slice(1),d);save();render();cRe();toast('Шаг добавлен в задачи на '+whenC(d))};
+document.addEventListener('change',ev=>{const t=ev.target;if(t.dataset.ch==='cnote'){const c=cm(t.dataset.id);if(c){c.note=t.value;save()}}});
+act.cdel=e=>{const c=cm(e.dataset.id);ask(`Удалить клиента «${esc(c.shop)}»? Его будущие задачи тоже удалятся, оплаты в продажах останутся.`,()=>{S.clients=S.clients.filter(x=>x!==c);S.tasks=S.tasks.filter(t=>!(t.cl===c.id&&!tdn(t,t.date)));save();render()})};
+/* форма клиента */
+function cfrm(c){const d=c||{shop:'',nm:'',ph:'',st:'trial',tar:'',end:'',grp:'',src:'',note:'',trial:TD()},gs=[...new Set(S.clients.map(x=>x.grp).filter(Boolean))];
+return `<b style="font-size:17px">${c?'Редактирование клиента':'Новый клиент'}</b>
+<label class="f" for="cfs">Магазин на Kaspi</label><input id="cfs" value="${esc(d.shop)}" placeholder="Название магазина">
+<div class="grid" style="grid-template-columns:1fr 1fr"><div><label class="f" for="cfn">Имя человека</label><input id="cfn" value="${esc(d.nm)}"></div><div><label class="f" for="cfp">Телефон</label><input id="cfp" type="tel" value="${esc(d.ph)}" placeholder="+7 7__ ___ __ __"></div></div>
+<div class="f">Статус</div><div class="seg">${Object.entries(CST).map(([k,v])=>`<button data-a="cfst" data-k="${k}" class="${d.st===k?'on':''}">${v[0]}</button>`).join('')}</div><input type="hidden" id="cfst" value="${d.st}">
+<div class="f">Тариф</div><div class="seg">${['',...CTAR].map(x=>`<button data-a="cftr" data-k="${x}" class="${(d.tar||'')===x?'on':''}">${x||'—'}</button>`).join('')}</div><input type="hidden" id="cftr" value="${esc(d.tar||'')}">
+<div class="grid" style="grid-template-columns:1fr 1fr"><div><label class="f" for="cfe">Подписка до</label><input type="date" id="cfe" value="${esc(d.end)}"></div><div id="cftw" ${d.st==='trial'?'':'hidden'}><label class="f" for="cft">Пробный с</label><input type="date" id="cft" value="${esc(d.trial||TD())}"></div></div>
+<details class="adv"${d.grp||d.src?' open':''}><summary>Дополнительно</summary>
+<label class="f" for="cfg">Владелец / группа магазинов</label><input id="cfg" list="cgl" value="${esc(d.grp)}" placeholder="Если у владельца несколько магазинов"><datalist id="cgl">${gs.map(x=>`<option value="${esc(x)}">`).join('')}</datalist>
+<label class="f" for="cfr">Откуда пришёл</label><input id="cfr" value="${esc(d.src)}" placeholder="Холодный, таргет, рекомендация…">
+${c?'':`<label class="f" for="cfo">Заметки</label><textarea id="cfo"></textarea>`}</details>
+<div class="m" style="margin-top:8px">${c?'':'Задачи по статусу поставятся сами: пробный — 3 касания, «Думает» — 3 касания, активный — напоминание о продлении за 3 дня.'}</div>
+<div id="cfer" class="m" style="color:var(--er)"></div><div class="sr" style="justify-content:flex-end"><button data-a="cx">Отмена</button><button class="pr" data-a="csv" ${c?ID(c):''}>Сохранить</button></div>`}
+act.cnew=()=>{U.co=null;mo(cfrm(null))};act.ced=e=>{U.co=e.dataset.id;mo(cfrm(cm(e.dataset.id)))};
+act.cfst=e=>{gi('cfst').value=e.dataset.k;D.querySelectorAll('[data-a=cfst]').forEach(b=>b.classList.toggle('on',b===e));gi('cftw').hidden=e.dataset.k!=='trial'};
+act.cftr=e=>{gi('cftr').value=e.dataset.k;D.querySelectorAll('[data-a=cftr]').forEach(b=>b.classList.toggle('on',b===e))};
+act.csv=e=>{const v=id=>gi(id).value.trim(),shop=v('cfs'),er=m=>{gi('cfer').textContent=m};if(!shop)return er('Введите название магазина');
+const c0=e.dataset.id&&cm(e.dataset.id),st=v('cfst'),end=v('cfe'),f={shop:shop.slice(0,120),nm:v('cfn').slice(0,80),ph:v('cfp').slice(0,40),st,tar:v('cftr'),end:DRE.test(end)?end:'',grp:v('cfg').slice(0,80),src:v('cfr').slice(0,80)};
+if(st==='trial'){const t=v('cft');f.trial=DRE.test(t)?t:TD()}
+if(c0){const prev=c0.st,pe=c0.end,pt=c0.trial;Object.assign(c0,f);if(st!=='trial'&&pt&&prev==='trial')c0.trial=pt;if(prev!==st||(st==='trial'&&pt!==c0.trial))stSteps(c0,prev);else if(pe!==c0.end)rnStep(c0);D.close();save();render();act.copen({dataset:{id:c0.id}})}
+else{if(S.clients.some(x=>x.shop.toLowerCase()===shop.toLowerCase()))return er('Клиент с таким магазином уже есть');const c=ncl({...f,note:v('cfo')});S.clients.push(c);stSteps(c,'');D.close();save();render();toast('Клиент добавлен'+(c.st==='trial'?', 3 касания в задачах':''))}};
+/* оплата */
+function cpfrm(c){const g=c.grp?grpOf(c):[c],isRn=cSales(c).length>0,base=c.end&&c.end>=TD()?c.end:TD();
+return `<b style="font-size:17px">Оплата — ${esc(c.shop)}</b>
+<div class="grid" style="grid-template-columns:1.3fr 1fr"><div><label class="f" for="cpa">Сумма, ₸</label><input id="cpa" class="amt" inputmode="decimal" placeholder="0" value=""></div><div><label class="f" for="cpd">Дата оплаты</label><input type="date" id="cpd" value="${TD()}"></div></div>
+<div class="f">Тариф</div><div class="seg">${CTAR.map(x=>`<button data-a="cptr" data-k="${x}" class="${c.tar===x?'on':''}">${x}</button>`).join('')}</div><input type="hidden" id="cptr" value="${esc(c.tar||'')}">
+<div class="f">Тип</div><div class="seg">${Object.entries(STY).map(([k,n])=>`<button data-a="cpty" data-k="${k}" class="${(isRn?'rn':'new')===k?'on':''}">${n}</button>`).join('')}</div><input type="hidden" id="cpty" value="${isRn?'rn':'new'}">
+<label class="f" for="cpe">Подписка до</label><input type="date" id="cpe" value="${addM(base,1)}">
+${g.length>1?`<div class="f">Оплата за магазины владельца</div>${g.map(x=>`<label class="sr"><input type="checkbox" class="cpg" value="${esc(x.id)}" checked> ${esc(x.shop)}${x.end?' <span class="m" style="margin:0">(сейчас до '+sd(x.end)+')</span>':''}</label>`).join('')}`:''}
+<label class="f" for="cpn">Комментарий</label><input id="cpn" placeholder="Например: скидка, доплата за чат">
+<div class="m" style="margin-top:8px">Оплата попадёт в «Продажи», подписка продлится, напоминание о продлении поставится за 3 дня${isRn?'':', звонок через неделю'}.</div>
+<div id="cper" class="m" style="color:var(--er)"></div><div class="sr" style="justify-content:flex-end"><button data-a="cx">Отмена</button><button class="pr" data-a="cpsv" ${ID(c)}>Записать оплату</button></div>`}
+act.cpay=e=>{U.co=e.dataset.id;mo(cpfrm(cm(e.dataset.id)));setTimeout(()=>{const i=gi('cpa');if(i)i.focus()},50)};
+act.cptr=e=>{gi('cptr').value=e.dataset.k;D.querySelectorAll('[data-a=cptr]').forEach(b=>b.classList.toggle('on',b===e))};
+act.cpty=e=>{gi('cpty').value=e.dataset.k;D.querySelectorAll('[data-a=cpty]').forEach(b=>b.classList.toggle('on',b===e))};
+act.cpsv=e=>{const c=cm(e.dataset.id),v=parseAmt(gi('cpa').value),d=gi('cpd').value,end=gi('cpe').value,er=m=>{gi('cper').textContent=m};
+if(!(v>0))return er('Введите сумму');if(!DRE.test(d))return er('Укажите дату оплаты');if(!DRE.test(end)||end<=d)return er('Дата окончания подписки должна быть позже даты оплаты');
+const ids=D.querySelectorAll('.cpg').length?[...D.querySelectorAll('.cpg:checked')].map(x=>x.value):[c.id];if(!ids.includes(c.id))ids.unshift(c.id);
+const typ=gi('cpty').value,tar=gi('cptr').value,s={id:uid(),d,cl:ids,shop:ids.map(i=>cm(i).shop).join(', '),v,typ,tar};const n=gi('cpn').value.trim();if(n)s.note=n.slice(0,200);S.sales.push(s);
+ids.forEach(i=>{const x=cm(i);x.end=end;x.st='act';if(i===c.id&&tar)x.tar=tar;cDrop(x,['tr','th','lp','rn','wk'])});ids.forEach(i=>{const x=cm(i);if(i===c.id&&typ==='new'&&addD(d,7)>=TD())cTask(x,'звонок: всё ли работает, спросить рекомендацию',addD(d,7),'wk');rnStep(x)});
+D.close();save();render();boom(1);const ym=d.slice(0,7),p=plOf(ym),r=p.rate!=null?+p.rate:5;toast(`Оплата ${tg2(v)} записана · комиссия +${tg2(Math.round(v*r/100))}`)};
+/* продажи по месяцам */
+const sIn=ym=>S.sales.filter(s=>s.d.startsWith(ym)).sort((a,b)=>b.d.localeCompare(a.d)),sSum=(a,f)=>a.filter(f||(()=>1)).reduce((x,s)=>x+(+s.v||0),0);
+function clSales(){const ym=U.ym,a=sIn(ym),p=plOf(ym),r=p.rate!=null?+p.rate:5,fact=sSum(a),nw=sSum(a,s=>s.typ==='new'),rn=sSum(a,s=>s.typ==='rn'),pn=+p.pn||0,pr=+p.pr||0,pt=pn+pr,pc=pt?Math.round(fact/pt*1000)/10:null,
+bar=(v,t)=>t?`<div class="bar" style="height:6px;margin-top:4px"><i class="${v>=t?'d':''}" style="width:${cl(v/t*100)}%"></i></div>`:'';
+return mn()+`<div class="cd"><div class="fin3"><div><b>${tg2(fact)}</b><small>факт${pt?' из '+tg2(pt):''}</small></div><div><b>${pc==null?'—':nf.format(pc)+'%'}</b><small>выполнение плана</small></div><div><b>${tg2(Math.round(fact*r/100))}</b><small>комиссия ${r}%</small></div></div>${bar(fact,pt)}
+${pt?'':'<div class="m" style="margin:8px 0 0">План на месяц не задан — нажмите «План» вверху.</div>'}</div>
+<div class="grid" style="grid-template-columns:1fr 1fr"><div class="cd" style="margin:0"><b>${tg2(nw)}</b><div class="m" style="margin:2px 0 0">новые${pn?' · план '+tg2(pn):''}</div>${bar(nw,pn)}</div><div class="cd" style="margin:0"><b>${tg2(rn)}</b><div class="m" style="margin:2px 0 0">продления${pr?' · план '+tg2(pr):''}</div>${bar(rn,pr)}</div></div>
+<h2>Оплаты (${a.length})</h2>`+(a.length?`<div class="cd">${a.map(s=>`<div class="sl" data-a="sed" ${ID(s)}><div><span>${esc(s.shop)}</span><small>${fd(s.d)} · ${STY[s.typ]||'—'}${s.tar?' · '+esc(s.tar):''}${s.note?' · '+esc(s.note):''}</small></div><b>${tg2(s.v)}</b></div>`).join('')}</div>`:'<div class="cd m">В этом месяце оплат нет. Оплаты добавляются кнопкой «₸ Оплатил» в карточке клиента.</div>')}
+act.sed=e=>{const s=S.sales.find(x=>x.id===e.dataset.id);if(!s)return;U.so=s.id;mo(`<b style="font-size:17px">Оплата — ${esc(s.shop)}</b>
+<div class="grid" style="grid-template-columns:1.3fr 1fr"><div><label class="f" for="sea">Сумма, ₸</label><input id="sea" class="amt" inputmode="decimal" value="${s.v}"></div><div><label class="f" for="sed">Дата</label><input type="date" id="sed" value="${s.d}"></div></div>
+<div class="f">Тип</div><div class="seg">${Object.entries(STY).map(([k,n])=>`<button data-a="cpty" data-k="${k}" class="${s.typ===k?'on':''}">${n}</button>`).join('')}</div><input type="hidden" id="cpty" value="${esc(s.typ||'')}">
+<div class="f">Тариф</div><div class="seg">${CTAR.map(x=>`<button data-a="cptr" data-k="${x}" class="${s.tar===x?'on':''}">${x}</button>`).join('')}</div><input type="hidden" id="cptr" value="${esc(s.tar||'')}">
+<label class="f" for="sen">Комментарий</label><input id="sen" value="${esc(s.note||'')}">
+<div class="m" style="margin-top:8px">Изменение оплаты не меняет дату подписки клиента — её правьте в карточке клиента.</div>
+<div class="sr" style="justify-content:space-between;margin-top:12px"><button class="dg" data-a="sdl" ${ID(s)}>Удалить</button><span class="sr"><button data-a="cx">Отмена</button><button class="pr" data-a="ssv" ${ID(s)}>Сохранить</button></span></div>`)};
+act.ssv=e=>{const s=S.sales.find(x=>x.id===e.dataset.id),v=parseAmt(gi('sea').value),d=gi('sed').value;if(!(v>0)){toast('Введите сумму');return}if(!DRE.test(d)){toast('Укажите дату');return}s.v=v;s.d=d;s.typ=gi('cpty').value||s.typ;s.tar=gi('cptr').value;const n=gi('sen').value.trim();if(n)s.note=n.slice(0,200);else delete s.note;D.close();save();render()};
+act.sdl=e=>{const s=S.sales.find(x=>x.id===e.dataset.id);ask(`Удалить оплату ${tg2(s.v)} (${esc(s.shop)})?`,()=>{S.sales=S.sales.filter(x=>x!==s);save();render()})};
+act.cplan=()=>{const ym=U.ym,p=plOf(ym),r=p.rate!=null?p.rate:5;mo(`<b style="font-size:17px">План — ${MN[+ym.slice(5)-1].toLowerCase()} ${ym.slice(0,4)}</b>
+<div class="grid" style="grid-template-columns:1fr 1fr"><div><label class="f" for="ppn">План по новым, ₸</label><input id="ppn" inputmode="decimal" value="${p.pn||''}"></div><div><label class="f" for="ppr">План по продлениям, ₸</label><input id="ppr" inputmode="decimal" value="${p.pr||''}"></div></div>
+<label class="f" for="ppt">Ставка комиссии, %</label><input id="ppt" inputmode="decimal" value="${r}">
+<div class="f" style="margin-top:14px">Цели KPI на день</div><div class="grid" style="grid-template-columns:repeat(3,1fr)">${[...KPM,...KPA].map(([k,l])=>`<div><label class="f" for="pk${k}">${l}</label><input id="pk${k}" inputmode="numeric" value="${kpT(k,ym)}"></div>`).join('')}</div>
+<div class="sr" style="justify-content:flex-end;margin-top:12px"><button data-a="cx">Отмена</button><button class="pr" data-a="cplsv">Сохранить</button></div>`)};
+act.cplsv=()=>{const ym=U.ym,num=id=>{const v=parseAmt(gi(id).value);return v>0?v:0};let p=S.plans.find(x=>x.id===ym);if(!p){p={id:ym};S.plans.push(p)}p.pn=num('ppn');p.pr=num('ppr');const r=parseFloat(String(gi('ppt').value).replace(',','.'));p.rate=r>=0&&r<=100?r:5;p.k={};[...KPM,...KPA].forEach(([k])=>{const v=parseInt(gi('pk'+k).value);p.k[k]=v>=0?v:0});D.close();save();render();toast('План сохранён')};
+/* KPI: неделя и конверсии */
+function clKpi(){const td=TD(),w=U.kw||mon(td),days=[...Array(7)].map((_,i)=>addD(w,i)),ks=[...KPM,...KPA],ym=td.slice(0,7),
+tot=k=>days.reduce((s,d)=>s+kpV(k,d),0),cv=(a,b)=>{const x=tot(a),y=tot(b);return y?Math.round(x/y*100)+'%':'—'};
+return `<div class="cd"><div class="ch2"><b>Сегодня, ${sd(td)}</b></div>${kpRows(td)}</div>
+<div class="mn"><button data-a="kwp" aria-label="Предыдущая неделя">←</button><b>Неделя ${sd(w)} — ${sd(addD(w,6))}</b><button data-a="kwn" aria-label="Следующая неделя">→</button></div>
+<div class="cd" style="overflow-x:auto"><table class="ktb"><tr><th></th>${days.map(d=>`<th>${WD[wdOf(d)]}</th>`).join('')}<th>Итого</th><th>Цель</th></tr>${ks.map(([k,l])=>`<tr><td>${l}</td>${days.map(d=>`<td>${d>td?'':kpV(k,d)||'·'}</td>`).join('')}<td><b>${tot(k)}</b></td><td>${kpT(k,ym)*5}</td></tr>`).join('')}</table>
+<div class="m" style="margin:6px 0 0">Цель на неделю — дневная цель × 5 рабочих дней. Наборы, дозвоны и квал-лиды отмечайте «+1»; пробные и оплаты считаются сами из базы клиентов.</div></div>
+<div class="cd"><b>Конверсия за неделю</b><div class="fin3" style="margin-top:8px;grid-template-columns:repeat(2,1fr)"><div><b>${cv('dz','dl')}</b><small>дозвон из наборов</small></div><div><b>${cv('ql','dz')}</b><small>квал из дозвонов</small></div><div><b>${cv('tr','ql')}</b><small>пробный из квал</small></div><div><b>${cv('py','tr')}</b><small>оплата из пробных</small></div></div></div>`}
+act.kwp=()=>{U.kw=addD(U.kw||mon(TD()),-7);render()};act.kwn=()=>{U.kw=addD(U.kw||mon(TD()),7);render()};
+/* импорт базы клиентов (JSON) */
+act.cimp=()=>mo(`<b style="font-size:17px">Импорт клиентов</b><div class="m">Выберите файл .json с клиентами и оплатами. Существующие клиенты (по названию магазина) не дублируются.</div><input type="file" accept=".json,application/json" data-ch="cfile"><textarea id="cij" style="min-height:120px;margin-top:8px" placeholder="…или вставьте содержимое файла"></textarea><div id="cie" class="m" style="color:var(--er)"></div><div class="sr" style="justify-content:flex-end"><button data-a="cx">Отмена</button><button class="pr" data-a="cimpgo">Импортировать</button></div>`);
+document.addEventListener('change',ev=>{const t=ev.target;if(t.dataset.ch==='cfile'&&t.files[0]){const r=new FileReader();r.onload=()=>{gi('cij').value=r.result};r.readAsText(t.files[0])}});
+act.cimpgo=()=>{let o;try{o=JSON.parse(gi('cij').value)}catch(e){gi('cie').textContent='Не удалось прочитать файл';return}if(!o||!Array.isArray(o.clients)){gi('cie').textContent='В файле нет списка clients';return}
+const by=n=>S.clients.find(c=>c.shop.toLowerCase()===String(n||'').trim().toLowerCase());let nc=0,ns=0,nt2=0;
+for(const x of o.clients){if(!x||!x.shop||by(x.shop))continue;const c=ncl({shop:String(x.shop).trim(),nm:x.nm||'',ph:x.ph||'',st:x.st||'act',tar:x.tar||'',end:x.end||'',grp:x.grp||'',src:x.src||'',note:x.note||'',trial:x.trial});S.clients.push(c);nc++;
+const st2=Array.isArray(x.steps)?x.steps:[];for(const s of st2)if(s&&s.t&&DRE.test(s.d||'')){cTask(c,s.t,s.d<TD()?TD():s.d,s.auto||'');nt2++}if(!st2.length&&c.end&&c.st==='act'){rnStep(c);nt2++}}
+for(const s of Array.isArray(o.sales)?o.sales:[]){const ids=(s.shops||[]).map(by).filter(Boolean).map(c=>c.id);if(!ids.length||!(+s.v>0)||!DRE.test(s.d||''))continue;if(S.sales.some(y=>y.d===s.d&&y.v===+s.v&&y.cl.join()===ids.join()))continue;const n={id:uid(),d:s.d,cl:ids,shop:ids.map(i=>cm(i).shop).join(', '),v:+s.v,typ:s.typ==='rn'?'rn':'new',tar:s.tar||''};if(s.note)n.note=String(s.note).slice(0,200);S.sales.push(n);ns++}
+for(const x of Array.isArray(o.plans)?o.plans:[])if(x&&/^\d{4}-\d\d$/.test(x.id||'')&&!S.plans.some(y=>y.id===x.id))S.plans.push({id:x.id,pn:+x.pn||0,pr:+x.pr||0,rate:x.rate!=null?+x.rate:5});
+D.close();save();render();toast(`Импортировано: клиентов ${nc}, оплат ${ns}, задач ${nt2}`)};
 /* ===== экран «Ещё» ===== */
 function more(){const it=[['rp','📊','Итоги и статистика','Графики, рекорды, привычки, отчёт в PDF'],['cal','📅','Календарь','Дедлайны, этапы и задачи по дням'],['team','👥','Команда','Общие цели, рейтинг, наставник'],['focus','⏱','Фокус-таймер','Помодоро: работа без отвлечений'],['set','⚙️','Настройки','Тема, Telegram, звук, PIN, данные']];
 return hd('Ещё')+`<div class="cd more">${it.map(([k,ic,t,sub])=>`<div class="mi" data-a="${k==='team'?'goteam':k==='focus'?'focus':'nv'}" data-s="${k}"><span class="ic">${ic}</span><div style="flex:1"><b>${t}</b><small>${sub}</small></div><span class="m" style="margin:0">›</span></div>`).join('')}</div>`}
@@ -875,7 +1042,7 @@ act.goteam=()=>{U.s='gl';U.g=null;U.gt='team';render();scrollTo(0,0);tmLoad()};
 function boot(){K='pgd.v1.'+A.user.id;SN={};BV={};CF=[];LP=LP0;S=load();
 if(S){try{SN=JSON.parse(localStorage.getItem(K+'.sn')||'{}');LP=localStorage.getItem(K+'.lp')||LP0;const b=localStorage.getItem(K+'.bv');if(b)BV=JSON.parse(b);else LP=LP0}catch(e){SN={};BV={};LP=LP0}S.goals=S.goals.map(ng);S.tasks=(Array.isArray(S.tasks)?S.tasks:[]).map(nt);S.focus=Array.isArray(S.focus)?S.focus:[];S.days=Array.isArray(S.days)?S.days:[];S.money=Array.isArray(S.money)?S.money:[];S.pots=Array.isArray(S.pots)?S.pots:[];S.budget=S.budget&&typeof S.budget==='object'?S.budget:null;if(!['auto','light','dark'].includes(S.theme))S.theme='auto'}
 else S={v:1,theme:'auto',goals:[],tasks:[],reports:[],focus:[],days:[],money:[],pots:[],budget:null};
-FT=ftGet();if(migrLim()){save();setTimeout(()=>toast('Лимиты перенесены в «Задачи»'),600)}$('nav').hidden=false;U.s='ov';U.g=null;render();setTimeout(invCheck,300);if(mem)toast('Хранилище недоступно — работаем в памяти');lock();sync(1)}
+crm();FT=ftGet();if(migrLim()){save();setTimeout(()=>toast('Лимиты перенесены в «Задачи»'),600)}$('nav').hidden=false;U.s='ov';U.g=null;render();setTimeout(invCheck,300);if(mem)toast('Хранилище недоступно — работаем в памяти');lock();sync(1)}
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='apw')act.lg()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync(1)});
 addEventListener('online',()=>sync(1));addEventListener('offline',()=>sy('off'));setInterval(()=>{if(!document.hidden)sync(1)},25000);
