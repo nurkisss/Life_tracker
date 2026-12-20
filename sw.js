@@ -1,8 +1,12 @@
-const C='goals-v26';
+const C='goals-v31';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png'])).catch(()=>{}));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim()))});
-self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
-e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(C).then(c=>c.put(r,cp));return res}).catch(()=>caches.match(r).then(m=>m||caches.match('./index.html'))))});
+const keep=(r,res)=>{if(res&&res.ok&&res.type==='basic'){const cp=res.clone();caches.open(C).then(c=>c.put(r,cp)).catch(()=>{})}return res};
+self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin)return;
+// страница (index.html): всегда сначала сеть в обход HTTP-кэша — новая версия приходит сразу; нет сети — сохранённая копия
+if(r.mode==='navigate'||/\/(index\.html)?$/.test(u.pathname)){e.respondWith(fetch(r,{cache:'no-cache'}).then(res=>keep('./index.html',res)).catch(()=>caches.match('./index.html').then(m=>m||caches.match(r,{ignoreSearch:true})).then(m=>m||Response.error())));return}
+// остальное (иконки, шрифты, звуки) — как раньше: сеть, при ошибке — кэш
+e.respondWith(fetch(r).then(res=>keep(r,res)).catch(()=>caches.match(r).then(m=>m||Response.error())))});
 // уведомления с сервера
 self.addEventListener('push',e=>{let d={};try{d=e.data?e.data.json():{}}catch(x){d={t:e.data?e.data.text():'Напоминание'}}
 const o={body:d.b||'',icon:'./icon-192.png',badge:'./icon-192.png',tag:d.tag||'n',renotify:true,data:{api:d.api||'',tok:d.tok||'',url:d.url||'./'}};
@@ -15,4 +19,4 @@ if(e.action&&d.api&&d.tok){e.waitUntil(fetch(d.api+'?pa='+encodeURIComponent(d.t
 .then(()=>new Promise(r=>setTimeout(r,4000))).then(()=>self.registration.getNotifications({tag:'ack'})).then(l=>l.forEach(x=>x.close())).catch(()=>{}));return}
 const url=new URL(d.url||'./',self.registration.scope).href,q=new URL(url).searchParams;
 e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(l=>{const c=l.find(x=>x.url.startsWith(self.registration.scope));
-if(c){c.postMessage({pa:q.get('pa')||'',s:q.get('s')||''});return c.focus()}return clients.openWindow(url)}))});
+if(c){c.postMessage({pa:q.get('pa')||'',s:q.get('s')||'',r:q.get('r')||''});return c.focus()}return clients.openWindow(url)}))});
