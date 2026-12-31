@@ -1,10 +1,13 @@
-const C='goals-v31';
-self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png'])).catch(()=>{}));self.skipWaiting()});
+// Поменял файлы: подними номер здесь и в ссылках ?v= в index.html
+const V=32,C='goals-v'+V,F=['css/fonts.css','css/app.css','css/theme.css','js/core.js','js/screens.js','js/sync.js','js/goals.js','js/clients.js','js/rituals.js','js/habits.js','js/tasks.js','js/money.js','js/menu.js','js/today.js','js/start.js'].map(x=>'./'+x+'?v='+V);
+self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png',...F])).catch(()=>{}));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim()))});
 const keep=(r,res)=>{if(res&&res.ok&&res.type==='basic'){const cp=res.clone();caches.open(C).then(c=>c.put(r,cp)).catch(()=>{})}return res};
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin)return;
 // страница (index.html): всегда сначала сеть в обход HTTP-кэша — новая версия приходит сразу; нет сети — сохранённая копия
 if(r.mode==='navigate'||/\/(index\.html)?$/.test(u.pathname)){e.respondWith(fetch(r,{cache:'no-cache'}).then(res=>keep('./index.html',res)).catch(()=>caches.match('./index.html').then(m=>m||caches.match(r,{ignoreSearch:true})).then(m=>m||Response.error())));return}
+// файлы с номером версии: сразу из кэша, номер меняется вместе с содержимым
+if(u.searchParams.has('v')){e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>keep(r,res))));return}
 // остальное (иконки, шрифты, звуки) — как раньше: сеть, при ошибке — кэш
 e.respondWith(fetch(r).then(res=>keep(r,res)).catch(()=>caches.match(r).then(m=>m||Response.error())))});
 // уведомления с сервера
